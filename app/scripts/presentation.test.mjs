@@ -20,7 +20,7 @@ function readmeField(name) {
 
 test('la sinopsis y el desarrollo del README son los del código', () => {
   const source = read('suite/rail/src/program.ts', program);
-  const constant = (name) => source.match(new RegExp(`${name} = msg\\(\\s*'([^']*)'`))?.[1];
+  const constant = (name) => source.match(new RegExp(`${name} =\\s*'([^']*)'`))?.[1];
   assert.equal(readmeField('SINOPSIS_PROGRAMA'), constant('SINOPSIS_PROGRAMA'));
   assert.equal(`${readmeField('DESARROLLO_PROGRAMA')}.`, constant('DESARROLLO_PROGRAMA'));
 });

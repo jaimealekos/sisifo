@@ -15,12 +15,6 @@ export const EN: Messages = {
   'Compilada el {date} ({commit})': 'Built on {date} ({commit})',
   'Compilación sin identificar': 'Unidentified build',
 
-  // program.ts
-  'Correo, agenda, notas, tareas y contactos en una sola ventana de Windows':
-    'Mail, calendar, notes, to-dos and contacts in a single Windows window',
-  'Abre hasta seis cuentas de correo en pestañas: Gmail, Outlook, Proton o Fastmail. La agenda se sincroniza con Google, iCloud y cualquier servidor CalDAV. Las notas y las tareas son ficheros Markdown en el disco. Cada parte se puede quitar si no se usa.':
-    'Opens up to six mail accounts in tabs: Gmail, Outlook, Proton or Fastmail. The calendar syncs with Google, iCloud and any CalDAV server. Notes and to-dos are Markdown files on disk. Any part you do not use can be removed.',
-
   // AppButton.tsx
   'Abierta como app independiente': 'Open as a standalone app',
   'Error: {detail}': 'Error: {detail}',

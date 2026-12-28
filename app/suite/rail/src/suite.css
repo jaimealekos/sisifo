@@ -500,17 +500,6 @@ body {
   font-weight: var(--fw-bold);
 }
 
-.about-synopsis {
-  font-size: var(--fs-ui-l);
-  font-weight: var(--fw-semibold);
-  line-height: 1.35;
-  text-wrap: balance;
-}
-
-.about .about-text {
-  margin-top: var(--s-3);
-}
-
 .about-foot {
   display: grid;
   grid-template-columns: 1fr 1.6fr;

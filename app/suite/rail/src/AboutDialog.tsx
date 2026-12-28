@@ -3,7 +3,7 @@
 
 import { useEffect, useRef } from 'react';
 import { locale, Modal } from '@suite/ui';
-import { AUTHOR, DESARROLLO_PROGRAMA, REPOSITORY_URL, SINOPSIS_PROGRAMA } from './program.ts';
+import { AUTHOR, REPOSITORY_URL } from './program.ts';
 import { NAME_WIDTH, SEAL_GAP, SEAL_SIZE } from './seal-frame.ts';
 import { Seal, TitleLetters, useSealAnimation } from './SealMark.tsx';
 import { t } from './i18n/index.ts';
@@ -22,7 +22,7 @@ export interface AboutDialogProps {
   onClose: () => void;
 }
 
-const DIALOG_WIDTH = 680; // la sinopsis cabe en una línea
+const DIALOG_WIDTH = 680;
 
 function str(value: unknown): string | null {
   return typeof value === 'string' && value !== '' ? value : null;
@@ -97,8 +97,6 @@ export function AboutDialog({ version, build, onOverlay, onClose }: AboutDialogP
         <AboutRidge />
         <div className="about-mountain">
           <p className="about-version">{t('Sísifo {version}', { version: version === '' ? t('(versión desconocida)') : version })}</p>
-          <p className="about-synopsis">{t(SINOPSIS_PROGRAMA)}</p>
-          <p className="about-text">{t(DESARROLLO_PROGRAMA)}</p>
           <div className="about-foot">
             <div>
               <h3 className="about-label">{t('Créditos')}</h3>

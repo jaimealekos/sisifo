@@ -2,6 +2,11 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versiones: [SemVer](https://semver.org/lang/es/).
 
+## [Sin publicar]
+
+### Cambiado
+- «Acerca de» ya no muestra la descripción del programa: quedan la versión, los créditos y el enlace al código.
+
 ## [0.5.0] - 2026-12-28
 
 Primera versión pública, en código fuente.
