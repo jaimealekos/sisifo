@@ -3,6 +3,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Button, Icon } from '@suite/ui';
+import { AppIcon } from './AppIcon.tsx';
 import type { FinishSetupSelection, SuiteOptions } from '../../src/suite-preload.ts';
 import type { WindowAction } from '../../src/suite-contract.ts';
 import { ThemeChoice, type ThemeMode } from './ThemeChoice.tsx';
@@ -120,7 +121,7 @@ export function WelcomeScreen({
                     onChange={(event) => toggleApp(app.id, event.target.checked)}
                   />
                   <span className="welcome-app-icon" aria-hidden="true">
-                    <Icon name={app.icon} size={22} strokeWidth={2} />
+                    <AppIcon name={app.icon} size={24} />
                   </span>
                   <span className="welcome-app-text">
                     <span className="welcome-app-name">{app.name}</span>

@@ -10,9 +10,9 @@ afterEach(cleanup);
 
 const APPS: ReadonlyArray<SuiteOptions['apps'][number]> = [
   { id: 'gmail', name: 'Correo', icon: 'mail', role: 'Correo web, una o varias cuentas', enabled: true, setupLabel: 'Cuentas…' },
-  { id: 'memento', name: 'Memento', icon: 'calendar-days', role: 'Agenda', enabled: true, setupLabel: 'Añadir calendario…' },
-  { id: 'codice', name: 'Codice', icon: 'notebook-pen', role: 'Notas', enabled: true, setupLabel: null },
-  { id: 'todo', name: 'To-do', icon: 'list-checks', role: 'Lista de tareas', enabled: true, setupLabel: null },
+  { id: 'memento', name: 'Memento', icon: 'calendar', role: 'Agenda', enabled: true, setupLabel: 'Añadir calendario…' },
+  { id: 'codice', name: 'Codice', icon: 'notes', role: 'Notas', enabled: true, setupLabel: null },
+  { id: 'todo', name: 'To-do', icon: 'tasks', role: 'Lista de tareas', enabled: true, setupLabel: null },
 ];
 
 function renderWelcome(over: Partial<Parameters<typeof WelcomeScreen>[0]> = {}) {

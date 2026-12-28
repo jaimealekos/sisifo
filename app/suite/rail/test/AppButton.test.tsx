@@ -12,7 +12,7 @@ function makeApp(over: Partial<RailAppState> = {}): RailAppState {
   return {
     id: 'codice',
     name: 'Codice',
-    icon: 'notebook-pen',
+    icon: 'notes',
     titlebarHeight: 44,
     status: { badge: 'none', detail: '' },
     locked: false,
@@ -35,19 +35,19 @@ function renderButton(app: RailAppState, over: { active?: boolean; shortcut?: st
   return activated;
 }
 
-test('AppButton: la activa lleva aria-current=page y el indicador', () => {
+test('AppButton: la activa lleva aria-current=page y la clase que pinta su bola', () => {
   const { container } = render(
     <AppButton app={makeApp()} active shortcut="Alt+2" tabIndex={0} onActivate={() => {}} />,
   );
   assert.equal(screen.getByRole('button', { name: /Codice/ }).getAttribute('aria-current'), 'page');
-  assert.ok(container.querySelector('.app-indicator'));
+  assert.ok(container.querySelector('.app-btn.is-active .app-icon-ball'));
 
   cleanup();
   const { container: other } = render(
     <AppButton app={makeApp()} active={false} shortcut="Alt+2" tabIndex={-1} onActivate={() => {}} />,
   );
   assert.equal(other.querySelector('.app-btn')?.getAttribute('aria-current'), null);
-  assert.equal(other.querySelector('.app-indicator'), null);
+  assert.equal(other.querySelector('.is-active'), null);
 });
 
 test('AppButton: el title y el aria-label llevan nombre, «Alt+n» y el estado', () => {

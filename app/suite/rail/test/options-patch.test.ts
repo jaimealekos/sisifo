@@ -14,7 +14,7 @@ const BASE: SuiteOptions = {
   shortcutStatus: {},
   apps: [
     { id: 'gmail', name: 'Correo', icon: 'mail', role: 'Correo web', enabled: true, setupLabel: 'Cuentas…' },
-    { id: 'memento', name: 'Memento', icon: 'calendar-days', role: 'Agenda', enabled: true, setupLabel: null },
+    { id: 'memento', name: 'Memento', icon: 'calendar', role: 'Agenda', enabled: true, setupLabel: null },
   ],
   pin: { enabled: false, idleMinutes: 5 },
   openWith: false,

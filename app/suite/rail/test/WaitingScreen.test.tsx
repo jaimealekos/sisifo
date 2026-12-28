@@ -11,7 +11,7 @@ afterEach(cleanup);
 const APP: Pick<RailAppState, 'id' | 'name' | 'icon' | 'titlebarHeight'> = {
   id: 'todo',
   name: 'To-do',
-  icon: 'list-checks',
+  icon: 'tasks',
   titlebarHeight: 44,
 };
 

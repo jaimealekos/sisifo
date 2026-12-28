@@ -4,6 +4,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent } from 'react';
 import { Icon } from '@suite/ui';
+import { AppIcon } from './AppIcon.tsx';
 import type { SearchResult } from '../../src/suite-contract.ts';
 import type { RailAppState, SisifoBridge } from '../../src/suite-preload.ts';
 import { useSearch, type SearchClock } from './use-search.ts';
@@ -179,7 +180,7 @@ export function SearchPalette({ apps, bridge, onActivate, onClose, onOverlay, cl
                   aria-labelledby={titleId}
                 >
                   <div className="search-group-title" id={titleId}>
-                    <Icon name={group.app.icon} size={14} strokeWidth={2} className="search-group-icon" />
+                    <AppIcon name={group.app.icon} size={16} className="search-group-icon" />
                     <span>{group.app.name}</span>
                   </div>
                   {group.failed ? (

@@ -9,7 +9,7 @@ function app(over: Partial<RailAppState> = {}): RailAppState {
   return {
     id: 'codice',
     name: 'Codice',
-    icon: 'notebook-pen',
+    icon: 'notes',
     titlebarHeight: 44,
     status: { badge: 'none', detail: '' },
     locked: true,

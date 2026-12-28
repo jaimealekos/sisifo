@@ -9,9 +9,7 @@
   --suite-btn: 44px;
   --suite-btn-left: 6px;
   --suite-btn-gap: 8px;
-  --suite-app-icon: 22px;
-  --suite-indicator-w: 3px;
-  --suite-indicator-h: 24px;
+  --suite-app-icon: 30px;
   --suite-badge: 16px;
   --suite-badge-ring: 2px;
   --suite-drag-h: 48px;
@@ -25,6 +23,7 @@
   --poster-paper: #e2e2e2;
   --logo-sky: #4a4844;
   --logo-ball: #e8573a;
+  --app-ball: #85807a;
 }
 
 .theme-light {
@@ -33,6 +32,7 @@
   --poster-paper: #f2eee5;
   --logo-sky: #d9ceb4;
   --logo-ball: #d63a20;
+  --app-ball: #a4977d;
 }
 
 .theme-dark,
@@ -134,26 +134,28 @@ body {
   border: none;
   border-radius: var(--r-m);
   background: transparent;
-  color: var(--text-muted);
+  color: var(--text-normal);
   cursor: pointer;
   -webkit-app-region: no-drag;
-  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
 .app-btn:hover {
   background: var(--suite-rail-hover);
-  color: var(--text-normal);
 }
 
 .app-btn:active {
   background: var(--suite-rail-hover);
-  color: var(--text-normal);
   transform: translateY(1px);
 }
 
-.app-btn.is-active {
-  background: var(--accent-soft);
-  color: var(--accent-text);
+/* La app activa: su bola es la roja del cartel. */
+.app-icon-ball {
+  fill: var(--app-ball);
+}
+
+.app-btn.is-active .app-icon-ball {
+  fill: var(--logo-ball);
 }
 
 .app-btn:focus-visible {
@@ -164,42 +166,25 @@ body {
 .app-btn-icon {
   width: var(--suite-app-icon);
   height: var(--suite-app-icon);
-  color: inherit;
 }
 
 /* Arrancando: la app aún no ha terminado su `start` (diseño §2.4). */
-.app-btn.is-starting {
-  color: var(--text-muted);
-}
-
 .app-btn.is-starting .app-btn-icon {
   opacity: 0.45;
-}
-
-/* ---------- Indicador de app activa (diseño §2.5) ---------- */
-.app-indicator {
-  position: absolute;
-  left: calc(-1 * var(--suite-btn-left));
-  top: 50%;
-  transform: translateY(-50%);
-  width: var(--suite-indicator-w);
-  height: var(--suite-indicator-h);
-  background: var(--accent);
-  border-radius: 0 3px 3px 0;
 }
 
 /* ---------- Insignia de estado (diseño §2.6) ---------- */
 .app-badge {
   position: absolute;
-  top: 2px;
-  right: 2px;
+  top: 0;
+  right: 0;
   box-sizing: border-box;
   height: var(--suite-badge);
   min-width: var(--suite-badge);
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--text-muted);
+  background: var(--text-normal);
   color: var(--suite-badge-ink);
   box-shadow: 0 0 0 var(--suite-badge-ring) var(--suite-rail-bg);
   font-size: 11px;
@@ -224,7 +209,9 @@ body {
   background: var(--warning);
 }
 
+/* Cuadrada: en la barra, un redondo rojo es la app activa. */
 .app-badge-error {
+  border-radius: 2px;
   background: var(--error);
 }
 
@@ -422,7 +409,7 @@ body {
 
 .locked-app-icon {
   margin-bottom: var(--s-4);
-  color: var(--text-muted);
+  color: var(--text-normal);
 }
 
 .locked-title {
@@ -590,11 +577,6 @@ body {
 }
 
 @media (forced-colors: active) {
-  .app-indicator {
-    background: Highlight;
-    forced-color-adjust: none;
-  }
-
   .app-btn.is-active {
     outline: 2px solid Highlight;
     outline-offset: -2px;
@@ -753,7 +735,7 @@ body {
   height: 32px;
   border-radius: var(--r-s);
   background: var(--bg-primary);
-  color: var(--text-muted);
+  color: var(--text-normal);
 }
 
 .opt-app-meta {

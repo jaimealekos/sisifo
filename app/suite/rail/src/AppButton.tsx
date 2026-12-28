@@ -1,8 +1,9 @@
-// Botón de una app del rail (diseño §2.4–2.7): icono, indicador de activa, insignia de estado,
+// Botón de una app del rail (diseño §2.4–2.7): icono (con la bola roja si está activa), insignia de estado,
 // nombre accesible con «Alt+n» y detalle del estado.
 
 import { Icon } from '@suite/ui';
 import type { RailAppState } from '../../src/suite-preload.ts';
+import { AppIcon } from './AppIcon.tsx';
 import { t } from './i18n/index.ts';
 
 /** Insignia que se pinta: la app bloqueada manda sobre el estado que declara la app. */
@@ -80,8 +81,7 @@ export function AppButton({ app, active, shortcut, tabIndex, onActivate }: AppBu
       tabIndex={tabIndex}
       onClick={() => onActivate(app.id)}
     >
-      <Icon name={app.icon} size={22} strokeWidth={2} className="app-btn-icon" />
-      {active ? <span className="app-indicator" aria-hidden="true" /> : null}
+      <AppIcon name={app.icon} size={30} className="app-btn-icon" />
       <Badge kind={resolveBadge(app)} detail={app.status.detail} />
     </button>
   );

@@ -26,7 +26,7 @@ function fakeEntry(id: string): AppEntry {
   return {
     id,
     name: id,
-    icon: 'square',
+    icon: 'mail',
     role: 'Prueba',
     titlebarHeight: 48,
     dataDirName: id,

@@ -2,7 +2,6 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ICON_NAMES } from '@suite/ui';
 import { APPS, enabledApps, findApp, loginItemRemoval, validateApps, MAX_APPS } from '../src/registry.ts';
 import type { AppEntry } from '../src/registry.ts';
 import type { AppModule } from '../src/suite-contract.ts';
@@ -28,7 +27,7 @@ function fakeEntry(id: string, extra: Partial<AppEntry> = {}): AppEntry {
   return {
     id,
     name: id,
-    icon: 'square',
+    icon: 'mail',
     role: 'Prueba',
     titlebarHeight: 44,
     dataDirName: id,
@@ -104,15 +103,10 @@ test('To-do es la cuarta app (Alt+4) con su icono y datos', () => {
   const todo = findApp('todo');
   assert.ok(todo !== undefined);
   assert.equal(todo.name, 'To-do');
-  assert.equal(todo.icon, 'list-checks');
+  assert.equal(todo.icon, 'tasks');
   assert.equal(todo.dataDirName, 'To-do');
   assert.equal(APPS[3]?.id, 'todo');
   assert.equal(todo.create().id, 'todo');
-});
-
-test('ICON_NAMES incluye los iconos mail y list-checks', () => {
-  assert.ok(ICON_NAMES.includes('mail'));
-  assert.ok(ICON_NAMES.includes('list-checks'));
 });
 
 test('el orden del rail es Gmail, Memento, Codice, To-do y Contactos', () => {

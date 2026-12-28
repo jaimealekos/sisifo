@@ -7,10 +7,13 @@ import type { AppStatus, SearchResult, WindowAction } from './suite-contract.ts'
 import type { LanguageChoice } from './settings.ts';
 import type { ShortcutStatus } from './global-shortcuts.ts';
 
+/** Dibujos de app que sabe pintar la barra (`rail/src/AppIcon.tsx`). */
+export type AppIconName = 'mail' | 'calendar' | 'notes' | 'tasks' | 'people';
+
 export interface RailAppState {
   id: string;
   name: string;
-  icon: string;
+  icon: AppIconName;
   titlebarHeight: number;
   status: AppStatus;
   locked: boolean;
@@ -47,7 +50,7 @@ export interface SuiteOptions {
   apps: Array<{
     id: string;
     name: string;
-    icon: string;
+    icon: AppIconName;
     role: string;
     enabled: boolean;
     setupLabel: string | null;

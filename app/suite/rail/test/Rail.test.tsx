@@ -12,7 +12,7 @@ function app(id: string, name: string, over: Partial<RailAppState> = {}): RailAp
   return {
     id,
     name,
-    icon: id === 'memento' ? 'calendar-days' : 'notebook-pen',
+    icon: id === 'memento' ? 'calendar' : 'notes',
     titlebarHeight: id === 'codice' ? 44 : 48,
     status: { badge: 'none', detail: '' },
     locked: false,

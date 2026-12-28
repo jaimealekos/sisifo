@@ -3,6 +3,7 @@
 
 import type { CSSProperties } from 'react';
 import { Button, Icon } from '@suite/ui';
+import { AppIcon } from './AppIcon.tsx';
 import type { WindowAction } from '../../src/suite-contract.ts';
 import type { RailAppState } from '../../src/suite-preload.ts';
 import { t } from './i18n/index.ts';
@@ -98,7 +99,7 @@ export function LockedScreen({
       <ScreenTitlebar app={app} onWindowAction={onWindowAction} maximized={maximized} />
       <div className="locked-body">
         <div className="locked-card">
-          <Icon name={app.icon} size={32} strokeWidth={1.5} className="locked-app-icon" />
+          <AppIcon name={app.icon} size={32} className="locked-app-icon" />
           <h1 className="locked-title" id="independent-title">
             {t('{app} está abierta como app independiente', { app: app.name })}
           </h1>

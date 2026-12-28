@@ -33,7 +33,7 @@ function makeOptions(overrides: Partial<SuiteOptions> = {}): SuiteOptions {
       {
         id: 'memento',
         name: 'Memento',
-        icon: 'calendar-days',
+        icon: 'calendar',
         role: 'Agenda',
         enabled: true,
         setupLabel: 'Añadir calendario…',
@@ -41,7 +41,7 @@ function makeOptions(overrides: Partial<SuiteOptions> = {}): SuiteOptions {
       {
         id: 'codice',
         name: 'Codice',
-        icon: 'notebook-pen',
+        icon: 'notes',
         role: 'Notas',
         enabled: true,
         setupLabel: null,
@@ -49,7 +49,7 @@ function makeOptions(overrides: Partial<SuiteOptions> = {}): SuiteOptions {
       {
         id: 'todo',
         name: 'To-do',
-        icon: 'list-checks',
+        icon: 'tasks',
         role: 'Lista de tareas',
         enabled: true,
         setupLabel: null,

@@ -7,6 +7,7 @@ import { createCodiceModule } from '../../codice/desktop/src/module.ts';
 import { createTodoModule } from '../../todo/desktop/src/module.ts';
 import { createContactosModule } from '../../contactos/desktop/src/module.ts';
 import type { AppModule } from './suite-contract.ts';
+import type { AppIconName } from './suite-preload.ts';
 import { msg } from './i18n/index.ts';
 
 /** Máximo de apps que caben en el rail (Alt+1…9). */
@@ -18,7 +19,7 @@ const ID_PATTERN = /^[a-z][a-z0-9-]*$/;
 export interface AppEntry {
   id: string; // igual que AppModule.id
   name: string; // 'Memento', 'Codice' (rail, «Acerca de», mensajes)
-  icon: string; // nombre Lucide: 'calendar-days', 'notebook-pen'
+  icon: AppIconName; // dibujo propio de `rail/src/AppIcon.tsx`
   /** Papel de la app en una frase corta (Opciones y bienvenida). */
   role: string;
   titlebarHeight: number; // alto de la barra de título de la app: Memento 48, Codice 44
@@ -83,7 +84,7 @@ export const APPS: readonly AppEntry[] = [
   {
     id: 'memento',
     name: 'Memento',
-    icon: 'calendar-days',
+    icon: 'calendar',
     role: msg('Agenda'),
     titlebarHeight: 48,
     dataDirName: 'Memento',
@@ -96,7 +97,7 @@ export const APPS: readonly AppEntry[] = [
   {
     id: 'codice',
     name: 'Codice',
-    icon: 'notebook-pen',
+    icon: 'notes',
     role: msg('Notas'),
     titlebarHeight: 44,
     dataDirName: 'Codice',
@@ -108,7 +109,7 @@ export const APPS: readonly AppEntry[] = [
   {
     id: 'todo',
     name: 'To-do',
-    icon: 'list-checks',
+    icon: 'tasks',
     role: msg('Lista de tareas'),
     titlebarHeight: 48,
     dataDirName: 'To-do',
@@ -120,7 +121,7 @@ export const APPS: readonly AppEntry[] = [
   {
     id: 'contactos',
     name: msg('Contactos'),
-    icon: 'contact',
+    icon: 'people',
     role: msg('Contactos de todas tus cuentas'),
     titlebarHeight: 48,
     dataDirName: 'Contactos',

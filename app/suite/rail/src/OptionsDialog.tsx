@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { Button, Icon, Modal } from '@suite/ui';
+import { AppIcon } from './AppIcon.tsx';
 import type { SisifoBridge, SuiteOptions } from '../../src/suite-preload.ts';
 import { acceleratorFromKey } from '../../src/global-shortcuts.ts';
 import type { ShortcutStatus } from '../../src/global-shortcuts.ts';
@@ -116,7 +117,7 @@ function ShortcutRow({ app, accelerator, status, capturing, onStart, onCancel, o
   return (
     <div className="opt-row opt-shortcut-row">
       <span className="opt-app-icon" aria-hidden="true">
-        <Icon name={app.icon} size={18} strokeWidth={2} />
+        <AppIcon name={app.icon} size={20} />
       </span>
       <span className="opt-text">
         <span className="opt-label">{app.name}</span>
@@ -226,7 +227,7 @@ export function OptionsDialog({
               return (
                 <div className="opt-row opt-app-row" key={app.id}>
                   <span className="opt-app-icon" aria-hidden="true">
-                    <Icon name={app.icon} size={18} strokeWidth={2} />
+                    <AppIcon name={app.icon} size={20} />
                   </span>
                   <span className="opt-text">
                     <span className="opt-label">{app.name}</span>

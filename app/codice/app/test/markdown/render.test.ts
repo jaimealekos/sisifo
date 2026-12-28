@@ -169,4 +169,12 @@ describe('renderMarkdown', () => {
     assert.match(footnoteHtml, /id="embed-1-fn1"/);
     assert.match(footnoteHtml, /href="#embed-1-fn1"/);
   });
+
+  it('resaltado y negrita en la misma línea', () => {
+    const html = (text: string): string => renderMarkdown(text, makeContext()).html;
+    assert.match(html('**a** ==b=='), /<strong>a<\/strong> <mark>b<\/mark>/);
+    assert.match(html('- [ ] **01:29:56** — quitar ==«del b» (x; y)==.'), /<strong>01:29:56<\/strong> — quitar <mark>«del b» \(x; y\)<\/mark>\./);
+    assert.match(html('a? **||b 1 -> 2** ==¿c?=='), /<strong>\|\|b 1 -&gt; 2<\/strong> <mark>¿c\?<\/mark>/);
+    assert.match(html('**a ==b *c*== d** ~~e~~'), /<strong>a <mark>b <em>c<\/em><\/mark> d<\/strong> <s>e<\/s>/);
+  });
 });

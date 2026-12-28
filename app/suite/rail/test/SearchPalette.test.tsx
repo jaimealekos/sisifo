@@ -3,15 +3,15 @@ import './support/dom.ts';
 import { afterEach, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import type { SearchPart } from '../../src/suite-preload.ts';
+import type { RailAppState, SearchPart } from '../../src/suite-preload.ts';
 import { SearchPalette } from '../src/SearchPalette.tsx';
 import type { SearchClock } from '../src/use-search.ts';
 
 afterEach(cleanup);
 
-const APPS = [
-  { id: 'memento', name: 'Memento', icon: 'calendar-days' },
-  { id: 'codice', name: 'Codice', icon: 'notebook-pen' },
+const APPS: Array<Pick<RailAppState, 'id' | 'name' | 'icon'>> = [
+  { id: 'memento', name: 'Memento', icon: 'calendar' },
+  { id: 'codice', name: 'Codice', icon: 'notes' },
 ];
 
 function makeClock() {
