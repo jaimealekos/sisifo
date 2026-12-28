@@ -30,9 +30,12 @@ function ConvertTo-IconEntry([System.Drawing.Bitmap]$bmp) {
   return ,$ms.ToArray()
 }
 
-$ballColor = [System.Drawing.Color]::FromArgb(0x2f, 0x6f, 0x9b)
-$ridgeColor = [System.Drawing.Color]::FromArgb(0xf2, 0xee, 0xe5)
-$share = 0.96 # parte del lienzo que ocupa la bola; el resto es transparente
+$skyColor = [System.Drawing.Color]::FromArgb(0xd9, 0xce, 0xb4)
+$groundColor = [System.Drawing.Color]::FromArgb(0x27, 0x23, 0x1d)
+$ballColor = [System.Drawing.Color]::FromArgb(0xd6, 0x3a, 0x20)
+$rimColor = [System.Drawing.Color]::FromArgb(0xf2, 0xee, 0xe5)
+$share = 0.96 # parte del lienzo que ocupa el disco con su ribete; el resto es transparente
+$rimShare = 0.03 # grosor del ribete, en partes del lienzo
 
 function New-SmoothGraphics([System.Drawing.Bitmap]$bmp) {
   $g = [System.Drawing.Graphics]::FromImage($bmp)
@@ -42,28 +45,34 @@ function New-SmoothGraphics([System.Drawing.Bitmap]$bmp) {
 }
 
 $pngs = foreach ($s in $sizes) {
-  $k = $s * $share / 100.0
-  $o = ($s - 100 * $k) / 2
-  # El dibujo se pinta en un lienzo opaco y la bola lo usa como relleno: así el borde queda
+  $outer = $s * $share
+  # El ribete nunca es más fino que 1 px.
+  $inner = $outer - 2 * [math]::Max($s * $rimShare, 1)
+  $k = $inner / 100.0
+  $o = ($s - $inner) / 2
+  # El dibujo se pinta en un lienzo opaco y el disco lo usa como relleno: así el borde queda
   # suavizado contra transparente (el recorte de System.Drawing no suaviza).
   $art = New-Object System.Drawing.Bitmap $s, $s
   $g = New-SmoothGraphics $art
-  $g.Clear($ballColor)
-  # La franja del monte nunca es más fina que 1,6 px.
-  $pen = New-Object System.Drawing.Pen $ridgeColor, ([single][math]::Max(8 * $k, 1.6))
-  $pen.LineJoin = 'Miter'
-  $ridge = [System.Drawing.PointF[]]@(
-    foreach ($p in @(-6, 88), @(40, 32), @(58, 56), @(70, 43), @(108, 88)) {
-      New-Object System.Drawing.PointF ($o + $p[0] * $k), ($o + $p[1] * $k)
-    })
-  $g.DrawLines($pen, $ridge)
-  $pen.Dispose()
+  $g.Clear($skyColor)
+  $g.TranslateTransform([single]($o + 50 * $k), [single]($o + 58 * $k))
+  $g.RotateTransform([single]-32.66)
+  $g.ScaleTransform([single]$k, [single]$k)
+  $ground = New-Object System.Drawing.SolidBrush $groundColor
+  $g.FillRectangle($ground, [single]-100, [single]0, [single]200, [single]100)
+  $ball = New-Object System.Drawing.SolidBrush $ballColor
+  $g.FillEllipse($ball, [single]8.75, [single]-27, [single]27, [single]27)
+  $ground.Dispose()
+  $ball.Dispose()
   $g.Dispose()
 
   $bmp = New-Object System.Drawing.Bitmap $s, $s
   $g = New-SmoothGraphics $bmp
+  $rim = New-Object System.Drawing.SolidBrush $rimColor
+  $g.FillEllipse($rim, [single](($s - $outer) / 2), [single](($s - $outer) / 2), [single]$outer, [single]$outer)
+  $rim.Dispose()
   $brush = New-Object System.Drawing.TextureBrush $art
-  $g.FillEllipse($brush, [single]$o, [single]$o, [single](100 * $k), [single](100 * $k))
+  $g.FillEllipse($brush, [single]$o, [single]$o, [single]$inner, [single]$inner)
   $brush.Dispose()
   $g.Dispose()
   $art.Dispose()

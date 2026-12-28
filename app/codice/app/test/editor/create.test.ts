@@ -29,6 +29,14 @@ describe('createEditorState', () => {
     assert.equal(syntaxTree(state).length, 3);
   });
 
+  it('una hora con segundos es texto corriente, no un código de emoji', () => {
+    const state = createEditorState(makeOptions({ text: '## 00:00:00 — 00:30:00\n\n- **00:04:30** — a' }));
+    const names: string[] = [];
+    syntaxTree(state).iterate({ enter: (node) => void names.push(node.name) });
+    assert.ok(names.includes('StrongEmphasis'));
+    assert.ok(!names.includes('Emoji'));
+  });
+
   it('Intro al final de una casilla continúa la tarea', () => {
     const base = createEditorState(makeOptions({ text: '- [ ] a' }));
     const state = base.update({ selection: { anchor: base.doc.length } }).state;

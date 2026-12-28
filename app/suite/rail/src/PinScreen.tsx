@@ -6,6 +6,7 @@ import { Button, Icon } from '@suite/ui';
 import type { WindowAction } from '../../src/suite-contract.ts';
 import type { PinOutcome } from '../../src/suite-preload.ts';
 import { formatCountdown } from './WaitingScreen.tsx';
+import { Disc } from './LogoMark.tsx';
 import { t } from './i18n/index.ts';
 
 export interface PinScreenProps {
@@ -114,9 +115,8 @@ export function PinScreen({
       </div>
       <div className="locked-body pin-body">
         <div className="locked-card pin-card">
-          <svg className="pin-seal" viewBox="0 0 100 100" role="img" aria-label={'Sísifo' /* // sin traducir */}>
-            <circle cx="50" cy="50" r="50" className="pin-seal-disc" />
-            <path d="M0 85 L40 32 L58 55 L70 42 L100 85 Z" className="pin-seal-mountain" />
+          <svg className="pin-logo" viewBox="0 0 100 100" role="img" aria-label={'Sísifo' /* // sin traducir */}>
+            <Disc />
           </svg>
           <h1 className="locked-title" id="pin-title">
             {t('Escribe tu PIN')}

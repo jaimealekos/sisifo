@@ -1,5 +1,5 @@
 // Rail (diseño §2): zona de arrastre con el alto de la barra de la app activa, columna de
-// apps con foco itinerante, lomo con el título y botón del menú de Sísifo abajo.
+// apps con foco itinerante, cartel con el título y botón del menú de Sísifo abajo.
 
 import {
   useCallback,
@@ -198,19 +198,21 @@ export function Rail({ apps: confirmedApps, active, onActivate, onReorder, onSea
         </ul>
       </nav>
       <Spine onAbout={onAbout} />
-      {demo ? <DemoBanner onExit={onExitDemo} onOverlay={onOverlay} /> : null}
-      <button
-        type="button"
-        ref={menuButtonRef}
-        className={`rail-menu-btn${menuOpen ? ' is-open' : ''}`}
-        aria-label={t('Menú de Sísifo')}
-        title={t('Menú de Sísifo')}
-        aria-haspopup="menu"
-        aria-expanded={menuOpen}
-        onClick={() => setMenuOpen((open) => !open)}
-      >
-        <Icon name="menu" size={18} strokeWidth={2} />
-      </button>
+      <div className="rail-foot">
+        {demo ? <DemoBanner onExit={onExitDemo} onOverlay={onOverlay} /> : null}
+        <button
+          type="button"
+          ref={menuButtonRef}
+          className={`rail-menu-btn${menuOpen ? ' is-open' : ''}`}
+          aria-label={t('Menú de Sísifo')}
+          title={t('Menú de Sísifo')}
+          aria-haspopup="menu"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <Icon name="menu" size={18} strokeWidth={2} />
+        </button>
+      </div>
       {menuOpen ? (
         <SuiteMenu
           anchor={anchor}

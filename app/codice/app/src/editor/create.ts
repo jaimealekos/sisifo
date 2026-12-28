@@ -155,7 +155,8 @@ export function createEditorState(opts: EditorOptions): EditorState {
   if (opts.kind === 'text') {
     extensions.push(highlightActiveLine());
   } else {
-    extensions.push(markdown({ base: markdownLanguage, codeLanguages: languages }));
+    // Sin la regla `:nombre:` de emojis: Codice no los convierte y teñía las horas (`00:04:30`).
+    extensions.push(markdown({ base: markdownLanguage, codeLanguages: languages, extensions: { remove: ['Emoji'] } }));
   }
   extensions.push(...(opts.extensions ?? []));
 

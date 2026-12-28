@@ -5,7 +5,11 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versiones:
 ## [Sin publicar]
 
 ### Cambiado
-- «Acerca de» ya no muestra la descripción del programa: quedan la versión, los créditos y el enlace al código.
+- Logotipo nuevo: una cuesta y una bola que sube, rebota en el borde y vuelve a empezar. Ocupa la parte baja de la barra y es también el icono de Windows.
+- «Acerca de» ya no muestra la descripción del programa, la licencia ni los componentes de terceros: quedan la versión, los créditos, el enlace al código y la fecha de compilación. `LICENSE` y `TERCEROS.md` siguen junto al programa.
+
+### Corregido
+- En las notas, una hora con segundos (`00:04:30`) ya no se colorea como si fuera un código de emoji.
 
 ## [0.5.0] - 2026-12-28
 

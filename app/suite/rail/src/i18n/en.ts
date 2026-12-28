@@ -9,8 +9,6 @@ export const EN: Messages = {
   'Créditos': 'Credits',
   'Idea, diseño y dirección': 'Idea, design and direction',
   'Código fuente': 'Source code',
-  'Licencia MIT': 'MIT license',
-  'Componentes de terceros: TERCEROS.md': 'Third-party components: TERCEROS.md',
   'Compilada el {date}': 'Built on {date}',
   'Compilada el {date} ({commit})': 'Built on {date} ({commit})',
   'Compilación sin identificar': 'Unidentified build',

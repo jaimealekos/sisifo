@@ -1,11 +1,11 @@
-// «Acerca de Sísifo» (diseño §4): la ventana es el sello ampliado. Arriba, el cielo con el sello y el
-// título en grande; debajo, el monte, una masa maciza con los textos escritos dentro.
+// «Acerca de Sísifo» (diseño §4), compuesta como el cartel de la barra: arriba, el logotipo en grande;
+// debajo, cortado en cuesta, un bloque macizo con los textos dentro.
 
 import { useEffect, useRef } from 'react';
 import { locale, Modal } from '@suite/ui';
 import { AUTHOR, REPOSITORY_URL } from './program.ts';
-import { NAME_WIDTH, SEAL_GAP, SEAL_SIZE } from './seal-frame.ts';
-import { Seal, TitleLetters, useSealAnimation } from './SealMark.tsx';
+import { CAP_HEIGHT, DISC, DISC_GAP, NAME_WIDTH } from './logo-motion.ts';
+import { Disc, TitleLetters, useLogoAnimation } from './LogoMark.tsx';
 import { t } from './i18n/index.ts';
 
 /** De qué compilación es el programa (`versions.json`). */
@@ -50,36 +50,38 @@ function buildLine(build: BuildInfo | null): string {
   return build.commit === null ? t('Compilada el {date}', { date }) : t('Compilada el {date} ({commit})', { date, commit: build.commit });
 }
 
-/** El sello y el título en grande; al abrirse la ventana, él sube la piedra una vez. */
+/** El disco y el título en grande; al abrirse la ventana, la bola da una vuelta. */
 function AboutMark() {
   const ref = useRef<SVGSVGElement>(null);
-  const playLap = useSealAnimation(ref);
+  const { onPointerEnter, onPointerLeave, playLap } = useLogoAnimation(ref, DISC);
   useEffect(() => playLap(), [playLap]);
 
   return (
     <svg
       ref={ref}
       className="about-mark"
-      viewBox={`0 ${-SEAL_SIZE} ${SEAL_SIZE + SEAL_GAP + NAME_WIDTH} ${SEAL_SIZE}`}
+      viewBox={`0 ${-CAP_HEIGHT} ${CAP_HEIGHT + DISC_GAP + NAME_WIDTH} ${CAP_HEIGHT}`}
       role="img"
       aria-label={'Sísifo' /* // sin traducir */}
       fill="currentColor"
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={onPointerLeave}
     >
-      <g transform={`translate(${SEAL_SIZE + SEAL_GAP} 0)`}>
+      <g transform={`translate(${CAP_HEIGHT + DISC_GAP} 0)`}>
         <TitleLetters />
       </g>
-      <g transform={`translate(0 ${-SEAL_SIZE}) scale(${SEAL_SIZE / 100})`}>
-        <Seal />
+      <g transform={`translate(0 ${-CAP_HEIGHT}) scale(${CAP_HEIGHT / 100})`}>
+        <Disc />
       </g>
     </svg>
   );
 }
 
-/** Perfil del monte, de lado a lado de la ventana: el del sello en reposo, con sus dos cumbres. */
-function AboutRidge() {
+/** La cuesta, de lado a lado de la ventana. */
+function AboutSlope() {
   return (
-    <svg className="about-ridge" viewBox="0 0 640 96" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 96V74L236 6L338 58L410 30L640 90V96Z" />
+    <svg className="about-slope" viewBox="0 0 640 96" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 96L640 0V96Z" />
     </svg>
   );
 }
@@ -94,8 +96,8 @@ export function AboutDialog({ version, build, onOverlay, onClose }: AboutDialogP
     <Modal title={t('Acerca de Sísifo')} width={DIALOG_WIDTH} onClose={onClose}>
       <div className="about">
         <AboutMark />
-        <AboutRidge />
-        <div className="about-mountain">
+        <AboutSlope />
+        <div className="about-block">
           <p className="about-version">{t('Sísifo {version}', { version: version === '' ? t('(versión desconocida)') : version })}</p>
           <div className="about-foot">
             <div>
@@ -110,8 +112,6 @@ export function AboutDialog({ version, build, onOverlay, onClose }: AboutDialogP
                   {REPOSITORY_URL}
                 </a>
               </p>
-              <p>{t('Licencia MIT')}</p>
-              <p>{t('Componentes de terceros: TERCEROS.md')}</p>
             </div>
           </div>
           <p className="about-build">{buildLine(build)}</p>
