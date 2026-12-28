@@ -1,0 +1,583 @@
+/* Renderer de Gmail: barra de 48 px, invitada y estados. */
+
+:root {
+  --header-h: 48px;
+  --progress-h: 2px;
+  --download-w: 360px;
+  --status-w: 360px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui);
+  color: var(--text-normal);
+  background: var(--bg-primary);
+  overflow: hidden;
+}
+
+.gmail-app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg-primary);
+}
+
+/* --- Barra de título --- */
+
+.gmail-header {
+  display: flex;
+  align-items: center;
+  flex: 0 0 var(--header-h);
+  height: var(--header-h);
+  padding-left: 8px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-primary);
+  -webkit-app-region: drag;
+}
+
+/* En una zona de arrastre Windows se come los clics: todo control la desactiva. */
+.gmail-header button {
+  -webkit-app-region: no-drag;
+}
+
+.gmail-header-gap {
+  width: 8px;
+}
+
+.gmail-title {
+  margin: 0;
+  font-size: var(--fs-ui-l);
+  font-weight: var(--fw-semibold);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gmail-account {
+  margin-left: 8px;
+  font-size: var(--fs-ui-s);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 240px;
+}
+
+.gmail-count {
+  margin-left: 8px;
+  font-size: var(--fs-ui-s);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.gmail-header-spacer {
+  flex: 1 1 auto;
+  min-width: 16px;
+  align-self: stretch;
+}
+
+/* --- Barra de progreso --- */
+
+.gmail-progress {
+  flex: 0 0 var(--progress-h);
+  height: var(--progress-h);
+  background: transparent;
+  overflow: hidden;
+}
+
+.gmail-progress[data-visible='true'] {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--accent) 40%,
+    var(--accent) 60%,
+    transparent 100%
+  );
+  background-size: 40% 100%;
+  background-repeat: no-repeat;
+  animation: gmail-progress 1.2s linear infinite;
+}
+
+@keyframes gmail-progress {
+  from {
+    background-position: -40% 0;
+  }
+  to {
+    background-position: 140% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gmail-progress[data-visible='true'] {
+    background: var(--accent);
+    animation: none;
+  }
+}
+
+/* --- Avisos bajo la cabecera --- */
+
+.gmail-notice {
+  padding: 8px 16px 0;
+  background: var(--bg-primary);
+}
+
+/* --- Invitada y paneles --- */
+
+.gmail-body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  background: var(--bg-primary);
+}
+
+.gmail-guest,
+.gmail-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--bg-primary);
+}
+
+.gmail-status {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: min(100% - 48px, var(--status-w));
+  padding: 24px;
+  text-align: center;
+  background: var(--bg-primary);
+}
+
+.gmail-status-icon {
+  color: var(--text-muted);
+}
+
+.gmail-status-title {
+  margin: 0;
+  font-size: var(--fs-ui-l);
+  font-weight: var(--fw-semibold);
+}
+
+.gmail-status-text {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* --- Aviso de descarga --- */
+
+.gmail-download {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: var(--z-toast);
+  width: var(--download-w);
+  max-width: calc(100% - 40px);
+  padding: 12px 12px 12px 14px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px var(--shadow-near), 0 12px 32px var(--shadow-far);
+  animation: gmail-download-in 160ms ease-out;
+}
+
+@keyframes gmail-download-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.gmail-download-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.gmail-download-icon {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: var(--text-muted);
+}
+
+.gmail-download-icon-completed {
+  color: var(--accent);
+}
+
+.gmail-download-icon-interrupted {
+  color: var(--error);
+}
+
+.gmail-download-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.gmail-download-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gmail-download-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--text-normal);
+  line-height: 1.3;
+}
+
+.gmail-download-file {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gmail-download-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.gmail-download-primary,
+.gmail-download-secondary {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.gmail-download-primary {
+  border: 0;
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+
+.gmail-download-primary:hover {
+  background: var(--accent-hover);
+}
+
+.gmail-download-secondary {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-normal);
+}
+
+.gmail-download-secondary:hover {
+  background: var(--bg-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gmail-download {
+    animation: none;
+  }
+}
+
+.gmail-modal-text {
+  margin: 0;
+}
+
+/* --- Controles de ventana (iguales a To-do) --- */
+
+.window-controls {
+  display: flex;
+  align-self: stretch;
+  -webkit-app-region: no-drag;
+}
+
+.winctl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--winctl-w);
+  height: var(--header-h);
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: default;
+  -webkit-app-region: no-drag;
+}
+
+.winctl:hover {
+  background: var(--bg-hover);
+  color: var(--text-normal);
+}
+
+.winctl-close:hover {
+  background: var(--winctl-close-bg);
+  color: var(--winctl-close-text);
+}
+
+/* --- Barras de desplazamiento --- */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 5px;
+  background: var(--scrollbar-thumb);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* --- Varias cuentas: invitadas, pestañas y selector de proveedor --- */
+
+.gmail-header-bare {
+  justify-content: flex-end;
+}
+
+.gmail-tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+  -webkit-app-region: no-drag;
+}
+
+.gmail-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 140px;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.gmail-tab:hover {
+  background: var(--bg-hover);
+  color: var(--text-normal);
+}
+
+.gmail-tab[aria-selected='true'] {
+  background: var(--bg-hover);
+  color: var(--text-normal);
+}
+
+.gmail-tab:focus-visible {
+  outline: var(--focus-w) solid var(--focus);
+  outline-offset: -2px;
+}
+
+.gmail-tab-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gmail-tab-unread {
+  flex: 0 0 auto;
+  font-size: var(--fs-ui-s);
+  color: var(--text-muted);
+}
+
+.gmail-guests {
+  position: absolute;
+  inset: 0;
+}
+
+.gmail-guest[data-active='false'] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.gmail-guest[data-active='true'] {
+  visibility: visible;
+  z-index: 1;
+}
+
+.gmail-picker-wrap {
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 0;
+  padding: 48px 16px;
+  overflow: auto;
+}
+
+.provider-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 440px;
+}
+
+.provider-picker-title {
+  margin: 0;
+  font-size: var(--fs-ui-l);
+  font-weight: var(--fw-semibold);
+}
+
+.provider-picker-text {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.provider-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.provider-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-primary);
+  color: var(--text-normal);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.provider-option:hover {
+  background: var(--bg-hover);
+}
+
+.provider-option:focus-visible {
+  outline: var(--focus-w) solid var(--focus);
+  outline-offset: 2px;
+}
+
+.provider-option-icon {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--text-muted);
+}
+
+.provider-option-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.provider-option-name {
+  font-weight: var(--fw-semibold);
+}
+
+.provider-option-desc {
+  color: var(--text-muted);
+  font-size: var(--fs-ui-s);
+}
+
+.accounts-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.accounts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.accounts-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.accounts-row-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.accounts-provider {
+  color: var(--text-muted);
+  font-size: var(--fs-ui-s);
+}
+
+.accounts-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.accounts-confirm-text {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-ui-s);
+}
+
+.accounts-confirm-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.accounts-add {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.accounts-max {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-ui-s);
+}

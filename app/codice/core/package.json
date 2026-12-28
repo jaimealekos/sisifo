@@ -1,0 +1,26 @@
+{
+  "name": "@codice/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Núcleo de sincronización de Codice: rutas, fusión, protocolo, motor y adaptadores.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./node": "./src/adapters/node/index.ts",
+    "./browser": "./src/adapters/browser/index.ts"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit"
+  },
+  "dependencies": {
+    "diff-match-patch": "1.0.5",
+    "node-diff3": "3.2.1"
+  },
+  "devDependencies": {
+    "@types/diff-match-patch": "1.0.36",
+    "@types/node": "26.6.4",
+    "fake-indexeddb": "6.2.5",
+    "typescript": "6.0.3"
+  }
+}

@@ -1,0 +1,14 @@
+# Empaquetado de Memento para Windows x64: carpeta sin instalador (`dir`).
+appId: com.jaimealekos.memento
+productName: Memento
+directories:
+  output: C:\sisifo\build\memento\out\desktop
+  buildResources: build
+files:
+  - out/**
+  - build/*.ico
+  - package.json
+win:
+  target:
+    - dir
+  icon: build/icon.ico

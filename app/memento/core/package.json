@@ -1,0 +1,22 @@
+{
+  "name": "@memento/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Núcleo de Memento: tipos compartidos y utilidades de fecha con zona horaria.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "@types/node": "26.6.4",
+    "typescript": "6.0.3"
+  },
+  "dependencies": {
+    "fast-xml-parser": "5.11.2",
+    "ical.js": "2.2.1"
+  }
+}

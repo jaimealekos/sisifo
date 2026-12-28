@@ -1,0 +1,2 @@
+/* Los tokens comunes viven en @suite/ui; aquí solo se enlazan (diseño §1.1). */
+@import "../../../suite-ui/src/theme/tokens.css";

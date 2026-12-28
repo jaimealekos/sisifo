@@ -1,0 +1,23 @@
+/* Tokens propios de Contactos. Todo color, radio y letra sale de @suite/ui. */
+
+:root {
+  --contacts-sidebar-w: 220px;
+  --contacts-list-w: 320px;
+  --contacts-row-h: 56px;
+  --contacts-letter-h: 28px;
+  --contacts-header-h: 48px;
+  --contacts-card-max-w: 640px;
+  --contacts-avatar: 36px;
+  --contacts-avatar-lg: 72px;
+  --contacts-pad: 12px;
+}
+
+.theme-dark,
+.theme-light {
+  --contacts-selected-bg: var(--accent-soft);
+  --contacts-selected-border: var(--accent);
+  --contacts-pane-bg: var(--bg-secondary);
+  --contacts-list-bg: var(--bg-primary);
+  --contacts-danger-bg: var(--error-bg);
+  --contacts-warning-bg: var(--callout-warning-bg);
+}

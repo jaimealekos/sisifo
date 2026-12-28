@@ -1,0 +1,19 @@
+/* Diálogo de importación de tareas. */
+
+.import-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--fs-ui);
+  color: var(--text-normal);
+}
+
+.import-summary p {
+  margin: 0;
+}
+
+.import-note {
+  margin-top: 6px !important;
+  color: var(--text-muted);
+  font-size: var(--fs-ui-s);
+}

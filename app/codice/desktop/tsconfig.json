@@ -1,0 +1,57 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "types": [
+      "node"
+    ],
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "@codice/core": [
+        "../core/src/index.ts"
+      ],
+      "@codice/core/node": [
+        "../core/src/adapters/node/index.ts"
+      ],
+      "@codice/core/browser": [
+        "../core/src/adapters/browser/index.ts"
+      ],
+      "@codice/app": [
+        "../app/src/index.ts"
+      ],
+      "react": [
+        "../app/node_modules/@types/react"
+      ],
+      "react/jsx-runtime": [
+        "../app/node_modules/@types/react/jsx-runtime"
+      ],
+      "react-dom": [
+        "../app/node_modules/@types/react-dom"
+      ],
+      "react-dom/client": [
+        "../app/node_modules/@types/react-dom/client"
+      ]
+    }
+  },
+  "include": [
+    "src",
+    "test"
+  ],
+  "exclude": [
+    "src/renderer/main.tsx"
+  ]
+}

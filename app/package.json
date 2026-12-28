@@ -1,0 +1,15 @@
+{
+  "name": "sisifo",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "description": "Suite que aloja Memento y Codice.",
+  "scripts": {
+    "test": "node --import ./tools/register.mjs --test \"suite/test/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "26.6.4",
+    "electron": "44.5.1",
+    "typescript": "6.0.3"
+  }
+}

@@ -1,0 +1,44 @@
+/* Fuentes empaquetadas. Sin peticiones de red.
+   La variable JetBrains Mono la importan las apps, que son sus consumidoras. */
+
+@font-face {
+  font-family: "iA Writer Quattro S";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/iAWriterQuattroS-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "iA Writer Quattro S";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/iAWriterQuattroS-Italic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "iA Writer Quattro S";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./fonts/iAWriterQuattroS-Bold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "iA Writer Quattro S";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./fonts/iAWriterQuattroS-BoldItalic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "iA Writer Mono V";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/iAWriterMonoV-Regular.woff2") format("woff2");
+}
+
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }

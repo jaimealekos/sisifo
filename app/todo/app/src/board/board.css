@@ -1,0 +1,232 @@
+/* Tablero de columnas. */
+
+.todo-board {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--col-gap);
+  min-height: 0;
+  padding: var(--board-pad-top) var(--board-pad-x) var(--board-pad-bottom);
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: var(--board-bg);
+}
+
+/* --- Columna (§4.2) --- */
+
+.todo-column {
+  display: flex;
+  flex: 0 0 var(--col-w);
+  flex-direction: column;
+  width: var(--col-w);
+  max-height: 100%;
+  padding: 0 var(--col-pad-x) 4px;
+  border: 1px solid var(--col-border);
+  border-radius: var(--r-m);
+  background: var(--col-bg);
+}
+
+.todo-column.is-dragging {
+  opacity: 0.4;
+}
+
+/* Columna destino de un arrastre de fila a otra lista (§4.12). */
+.todo-column.is-drop-target {
+  border-color: var(--col-drop-target);
+  box-shadow: 0 0 0 1px var(--col-drop-target);
+}
+
+.todo-column-body {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* --- Cabecera de columna (§4.3 y §4.4) --- */
+
+.todo-col-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: var(--col-head-h);
+  padding: 0 6px 0 13px;
+  cursor: grab;
+  user-select: none;
+}
+
+.todo-col-header button {
+  cursor: pointer;
+}
+
+.todo-col-title {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  color: var(--text-normal);
+  font-size: var(--fs-ui-l);
+  font-weight: var(--fw-semibold);
+  line-height: 1.3;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.todo-col-title:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.todo-col-count {
+  flex: none;
+  color: var(--text-muted);
+  font-size: var(--fs-ui-s);
+}
+
+.todo-col-spacer {
+  flex: 1 1 auto;
+}
+
+.todo-col-title-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 32px;
+  margin-left: -9px;
+  padding: 0 8px 0 9px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--bg-input);
+  box-shadow: inset 0 0 0 2px var(--focus);
+  color: var(--text-normal);
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui-l);
+  font-weight: var(--fw-semibold);
+}
+
+.todo-col-title-input:focus {
+  outline: none;
+}
+
+/* --- Reordenar columnas (§4.7) --- */
+
+.todo-col-drop {
+  flex: 0 0 2px;
+  align-self: stretch;
+  margin: 0 -5px;
+  border-radius: 1px;
+  background: var(--col-drop-line);
+}
+
+.todo-col-ghost {
+  position: fixed;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  width: var(--col-w);
+  height: var(--col-head-h);
+  padding: 0 13px;
+  border: 1px solid var(--col-border);
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-popover);
+  color: var(--text-normal);
+  font-size: var(--fs-ui-l);
+  font-weight: var(--fw-semibold);
+  opacity: 0.95;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  cursor: grabbing;
+}
+
+/* Fantasma del arrastre de una fila (§4.12): la fila a su ancho, siguiendo al puntero. */
+.todo-task-ghost {
+  position: fixed;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  width: calc(var(--col-w) - 2 * var(--col-pad-x));
+  min-height: var(--task-row-h);
+  padding: 0 6px 0 var(--task-check-hit);
+  border-radius: var(--r-s);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-popover);
+  color: var(--text-normal);
+  font-size: 15px;
+  line-height: 1.4;
+  opacity: 0.95;
+  pointer-events: none;
+  transform: translate(-12px, -50%);
+  cursor: grabbing;
+}
+
+/* --- Botón «Nueva lista» (§4.5) --- */
+
+.todo-new-list {
+  display: flex;
+  flex: 0 0 var(--new-list-w);
+  align-self: flex-start;
+  align-items: center;
+  gap: 8px;
+  width: var(--new-list-w);
+  height: 44px;
+  padding: 0 12px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui-s);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+}
+
+.todo-new-list:hover {
+  background: var(--bg-hover);
+  color: var(--text-normal);
+}
+
+.todo-new-list:active {
+  background: var(--bg-active);
+}
+
+.todo-new-list:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* --- Barra horizontal del tablero (§1) --- */
+
+.todo-board::-webkit-scrollbar {
+  height: var(--board-scrollbar);
+}
+
+.todo-board::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.todo-board::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: var(--board-thumb);
+  background-clip: padding-box;
+}
+
+.todo-board::-webkit-scrollbar-thumb:hover {
+  background: var(--board-thumb-hover);
+  background-clip: padding-box;
+}
+
+@media (forced-colors: active) {
+  .todo-column {
+    border-color: CanvasText;
+  }
+
+  .todo-col-drop {
+    background: Highlight;
+  }
+
+  .todo-column.is-drop-target {
+    border-color: Highlight;
+    box-shadow: 0 0 0 1px Highlight;
+  }
+}

@@ -1,0 +1,187 @@
+/* Armazón de la ventana: rejilla cabecera · banda de avisos · tablero. */
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui);
+  color: var(--text-normal);
+  background: var(--bg-primary);
+}
+
+.todo-app {
+  display: grid;
+  grid-template-rows: var(--header-h) auto minmax(0, 1fr);
+  height: 100vh;
+  background: var(--bg-primary);
+}
+
+/* El <main> no crea fila propia: sus hijos (banda y tablero) van en la rejilla. */
+.todo-main {
+  display: contents;
+}
+
+/* --- Cabecera (§2) --- */
+
+.todo-header {
+  display: flex;
+  align-items: center;
+  height: var(--header-h);
+  padding-left: 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-primary);
+  -webkit-app-region: drag;
+}
+
+/* En una zona de arrastre Windows se come los clics: todo control la desactiva. */
+.todo-header button {
+  -webkit-app-region: no-drag;
+}
+
+.todo-title {
+  margin: 0;
+  font-size: var(--fs-ui-l);
+  font-weight: var(--fw-semibold);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.todo-count {
+  margin-left: 8px;
+  font-size: var(--fs-ui-s);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.todo-header-spacer {
+  flex: 1 1 auto;
+  min-width: 16px;
+  align-self: stretch;
+}
+
+.todo-header-gap {
+  width: 8px;
+}
+
+.window-controls {
+  display: flex;
+  align-self: stretch;
+  -webkit-app-region: no-drag;
+}
+
+.winctl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--winctl-w);
+  height: var(--header-h);
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: default;
+  -webkit-app-region: no-drag;
+}
+
+.winctl:hover {
+  background: var(--bg-hover);
+  color: var(--text-normal);
+}
+
+.winctl-close:hover {
+  background: var(--winctl-close-bg);
+  color: var(--winctl-close-text);
+}
+
+/* --- Banda de avisos (§2 y §4.15) --- */
+
+.todo-band {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px var(--board-pad-x) 0;
+  background: var(--board-bg);
+}
+
+.todo-band .notice {
+  max-width: min(100%, var(--notice-max-w));
+}
+
+/* --- Aviso de deshacer (§4.13) --- */
+
+.todo-undo {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-toast);
+  max-width: var(--toast-w);
+}
+
+.todo-undo .notice {
+  width: var(--toast-w);
+}
+
+/* --- Ajustes (§5) --- */
+
+.settings-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.settings-folder {
+  font-size: var(--fs-ui-s);
+  color: var(--text-muted);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  direction: rtl;
+  text-align: left;
+  user-select: text;
+}
+
+/* --- Sin puente, pantalla completa --- */
+
+.todo-missing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  padding: 24px;
+}
+
+/* --- Barras de desplazamiento (§1) --- */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 5px;
+  background: var(--scrollbar-thumb);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}

@@ -1,0 +1,4 @@
+/* Fuentes del rail: JetBrains Mono (dependencia) y las empaquetadas de @suite/ui. */
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+@import "@fontsource-variable/jetbrains-mono/wght-italic.css";
+@import "../../../suite-ui/src/theme/fonts.css";

@@ -1,0 +1,30 @@
+{
+  "name": "sisifo",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "description": "Sísifo: correo, agenda, notas y tareas en una ventana.",
+  "author": "Jaime Alekos",
+  "license": "MIT",
+  "main": "out/main/main.cjs",
+  "scripts": {
+    "test": "node --import ../tools/register.mjs --test \"test/*.test.ts\"",
+    "typecheck": "node ./node_modules/typescript/bin/tsc --noEmit -p .",
+    "build:main": "vite build --config vite.main.config.ts --mode main && vite build --config vite.main.config.ts --mode preload",
+    "package": "electron-builder --win --x64 --dir",
+    "package:installer": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.4",
+    "@types/yauzl": "3.4.0",
+    "@types/yazl": "3.3.1",
+    "electron": "44.5.1",
+    "electron-builder": "26.15.3",
+    "typescript": "6.0.3",
+    "vite": "8.3.2"
+  },
+  "dependencies": {
+    "yauzl": "3.4.0",
+    "yazl": "3.3.1"
+  }
+}

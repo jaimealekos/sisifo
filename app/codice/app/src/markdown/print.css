@@ -1,0 +1,69 @@
+/* Impresión de una nota a PDF. Solo variables de los tokens. */
+
+/* En pantalla no se ve ni ocupa, pero tiene disposición: así cargan sus fuentes e imágenes. */
+.print-root {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 170mm;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+@page {
+  size: A4;
+  margin: 20mm;
+}
+
+@media print {
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+    background: transparent !important;
+  }
+
+  body > :not(.print-root) {
+    display: none !important;
+  }
+
+  .print-root {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    visibility: visible;
+    color: var(--text-normal);
+    background: var(--bg-primary);
+  }
+
+  .print-root :is(h1, h2, h3, h4, h5, h6) {
+    break-after: avoid;
+    break-inside: avoid;
+  }
+
+  .print-root :is(tr, img, figure, blockquote, li, .callout) {
+    break-inside: avoid;
+  }
+
+  .print-root p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  .print-root * {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .print-root :is(pre, pre code) {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .print-root img {
+    max-width: 100%;
+    height: auto;
+  }
+}

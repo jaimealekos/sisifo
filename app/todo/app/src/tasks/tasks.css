@@ -1,0 +1,423 @@
+/* Contenido de una columna: campo «Añadir tarea», filas, sección de hechas, estados vacíos y
+   arrastre de filas. */
+
+.todo-list {
+  width: 100%;
+}
+
+.todo-listbox {
+  outline: none;
+  font-family: var(--font-ui);
+  font-size: 15px;
+}
+
+.todo-group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Campo «Añadir tarea» (§4.8) --- */
+
+.todo-add {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  margin-bottom: 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-s);
+  background: var(--bg-input);
+}
+
+.todo-add:focus-within {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 1px var(--focus);
+}
+
+.todo-add-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  flex: none;
+  color: var(--text-faint);
+}
+
+.todo-add-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 12px 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-normal);
+  font-family: var(--font-ui);
+  font-size: 15px;
+}
+
+.todo-add-input::placeholder {
+  color: var(--text-faint);
+}
+
+.todo-add-input:focus {
+  outline: none;
+}
+
+/* --- Fila de tarea (§4.9) --- */
+
+.todo-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--task-check-hit) minmax(0, 1fr) 32px 32px;
+  column-gap: 4px;
+  align-items: start;
+  min-height: var(--task-row-h);
+  padding-right: 6px;
+  border-radius: var(--r-s);
+  background: transparent;
+  color: var(--text-normal);
+  cursor: default;
+  user-select: none;
+}
+
+.todo-edit {
+  user-select: text;
+}
+
+/* La piedra solo ocupa columna cuando existe (no roba ancho ni mueve la casilla). */
+.todo-row.has-stone {
+  grid-template-columns: var(--task-check-hit) minmax(0, 1fr) auto 32px 32px;
+}
+
+.todo-stone {
+  display: inline-flex;
+  align-items: center;
+  height: var(--task-row-h);
+  color: var(--text-muted);
+}
+
+.todo-stone svg {
+  display: block;
+  fill: currentColor;
+}
+
+/* Capa de la piedra al rodar: no captura el puntero y desaparece sola. */
+.todo-stone-roll {
+  position: absolute;
+  top: calc((var(--task-row-h) - 14px) / 2);
+  right: 78px;
+  z-index: 1;
+  display: inline-flex;
+  color: var(--text-muted);
+  pointer-events: none;
+  animation: todo-stone-roll 700ms ease-in forwards;
+}
+
+.todo-stone-roll svg {
+  display: block;
+  fill: currentColor;
+}
+
+@keyframes todo-stone-roll {
+  from {
+    transform: translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateX(48px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.todo-row:hover {
+  background: var(--bg-hover);
+}
+
+.todo-row.is-selected {
+  background: var(--task-selected-bg);
+}
+
+.todo-listbox:focus .todo-row.is-selected {
+  box-shadow: inset 0 0 0 2px var(--focus);
+}
+
+.todo-row.is-dragging {
+  opacity: 0.4;
+}
+
+.todo-row.is-drop-target::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 0;
+  top: -1px;
+  height: 2px;
+  background: var(--task-drop-line);
+}
+
+.todo-row.is-drop-target::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: -4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--task-drop-line);
+}
+
+/* Inserción tras la última fila de la sección (§4.12): la línea va en el borde inferior. */
+.todo-row.is-drop-target.is-drop-after::before {
+  top: auto;
+  bottom: -1px;
+}
+
+.todo-row.is-drop-target.is-drop-after::after {
+  top: auto;
+  bottom: -4px;
+}
+
+/* Línea de inserción en una sección vacía, en el sitio de la primera fila (§4.12). */
+.todo-drop-line {
+  position: relative;
+  height: 2px;
+  margin-left: 12px;
+  background: var(--task-drop-line);
+}
+
+.todo-drop-line::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: -2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--task-drop-line);
+}
+
+.todo-check-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--task-check-hit);
+  height: var(--task-check-hit);
+}
+
+.todo-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--task-check);
+  height: var(--task-check);
+  padding: 0;
+  border: 1.5px solid var(--checkbox-border);
+  border-radius: 4px;
+  background: transparent;
+  color: transparent;
+  cursor: pointer;
+  transition: background var(--dur-check) ease, border-color var(--dur-check) ease;
+}
+
+.todo-row.is-done .todo-check {
+  border-color: var(--task-check-done);
+  background: var(--task-check-done);
+  color: var(--task-check-mark);
+}
+
+.todo-row.is-urgent .todo-check {
+  border-color: var(--task-urgent);
+}
+
+.todo-text {
+  padding: 11px 0;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+
+.todo-row.is-done .todo-text {
+  color: var(--task-done-text);
+  text-decoration: line-through 1px;
+}
+
+.todo-row.is-urgent .todo-text {
+  color: var(--task-urgent);
+  font-weight: var(--fw-ui-strong);
+}
+
+.todo-row.is-urgent.is-done .todo-text {
+  color: var(--task-done-text);
+  font-weight: var(--fw-regular);
+}
+
+.todo-edit {
+  width: 100%;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: var(--r-s);
+  background: var(--bg-input);
+  box-shadow: inset 0 0 0 2px var(--focus);
+  color: var(--text-normal);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.todo-edit:focus {
+  outline: none;
+}
+
+.todo-row-action {
+  opacity: 0;
+}
+
+/* Con varias líneas, casilla y botones quedan a la altura de la primera. */
+.todo-urgent,
+.todo-remove {
+  margin-top: calc((var(--task-row-h) - var(--ib-size)) / 2);
+  opacity: 0;
+}
+
+.todo-row:hover .todo-urgent,
+.todo-row.is-selected .todo-urgent,
+.todo-row:focus-within .todo-urgent,
+.todo-row:hover .todo-remove,
+.todo-row.is-selected .todo-remove,
+.todo-row:focus-within .todo-remove {
+  opacity: 1;
+}
+
+.todo-row.is-urgent .todo-urgent {
+  opacity: 1;
+  color: var(--task-urgent);
+}
+
+.todo-urgent svg {
+  fill: currentColor;
+}
+
+.todo-row.is-editing .todo-urgent,
+.todo-row.is-editing .todo-remove {
+  display: none;
+}
+
+/* --- Sección de hechas (§4.11) --- */
+
+.todo-group-done {
+  margin-top: 16px;
+}
+
+/* Cabecera «Hechas» provisional al arrastrar una hecha a una lista sin hechas (§4.12). */
+.todo-group-provisional {
+  margin-top: 16px;
+}
+
+.todo-section-head {
+  display: flex;
+  align-items: center;
+  height: var(--section-head-h);
+  padding-left: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.todo-section-title {
+  margin: 0;
+  font-size: var(--fs-ui-s);
+  font-weight: var(--fw-semibold);
+  color: var(--text-muted);
+}
+
+.todo-clear-done {
+  margin-left: auto;
+  padding-right: 6px;
+}
+
+.todo-clear-done .btn {
+  height: var(--btn-h-s);
+  font-size: var(--fs-ui-s);
+}
+
+/* --- Estados vacíos (§4.14) --- */
+
+.todo-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 24px 12px;
+  text-align: center;
+}
+
+.todo-empty-icon {
+  color: var(--text-faint);
+  margin-bottom: 4px;
+}
+
+.todo-empty-title {
+  margin: 0;
+  font-size: var(--fs-ui-s);
+  font-weight: var(--fw-semibold);
+  color: var(--text-normal);
+}
+
+.todo-empty-hint {
+  margin: 0;
+  font-size: var(--fs-ui-s);
+  color: var(--text-muted);
+}
+
+.todo-nothing {
+  margin: 0;
+  padding: 12px 0 12px 12px;
+  font-size: var(--fs-ui-s);
+  color: var(--text-muted);
+}
+
+/* --- Accesibilidad y movimiento --- */
+
+.todo-row:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .todo-check {
+    transition: none;
+  }
+
+  .todo-stone-roll {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+@media (pointer: coarse) {
+  .todo-urgent,
+  .todo-remove {
+    opacity: 1;
+  }
+
+  .todo-row {
+    grid-template-columns: var(--task-check-hit) minmax(0, 1fr) 44px 44px;
+  }
+
+  .todo-row.has-stone {
+    grid-template-columns: var(--task-check-hit) minmax(0, 1fr) auto 44px 44px;
+  }
+
+  .todo-text {
+    max-width: 160px;
+  }
+}
+
+@media (forced-colors: active) {
+  .todo-row.is-done .todo-check {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .todo-row:focus-visible,
+  .todo-listbox:focus .todo-row.is-selected {
+    outline: 2px solid Highlight;
+  }
+}

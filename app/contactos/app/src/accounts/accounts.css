@@ -1,0 +1,280 @@
+/* Bienvenida sin cuentas, proveedores y formulario de conexión. */
+
+.contacts-welcome-frame {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg-primary);
+}
+
+.contacts-drag {
+  display: flex;
+  height: var(--contacts-header-h);
+  -webkit-app-region: drag;
+}
+
+.contacts-drag-spacer {
+  flex: 1 1 auto;
+}
+
+.contacts-drag button {
+  -webkit-app-region: no-drag;
+}
+
+.contacts-welcome {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--s-4);
+  background: var(--bg-primary);
+  color: var(--text-normal);
+}
+
+.contacts-welcome-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  width: min(440px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: var(--s-5);
+  border: 1px solid var(--border);
+  border-radius: var(--r-l);
+  background: var(--bg-secondary);
+}
+
+.contacts-welcome-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: var(--s-1);
+  border-radius: var(--r-l);
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+
+.contacts-welcome-title {
+  margin: 0;
+  font-size: var(--fs-ui-xl);
+  font-weight: var(--fw-bold);
+}
+
+.contacts-welcome-subtitle {
+  margin: 0 0 var(--s-2);
+  color: var(--text-muted);
+}
+
+.provider-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.provider-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 10px var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-m);
+  background: var(--bg-primary);
+  color: var(--text-normal);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.provider-item:hover {
+  border-color: var(--accent);
+}
+
+.provider-name {
+  font-weight: var(--fw-semibold);
+}
+
+.provider-description {
+  color: var(--text-muted);
+  font-size: var(--fs-ui-s);
+}
+
+.connect-provider-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.connect-provider-wrap > .btn:first-child {
+  align-self: flex-start;
+}
+
+.connect-provider-title {
+  margin: 0;
+  font-size: var(--fs-ui-l);
+  font-weight: var(--fw-semibold);
+}
+
+.connect-provider {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--s-3);
+}
+
+.provider-steps {
+  margin: 0;
+  padding-left: var(--s-5);
+  color: var(--text-normal);
+  font-size: var(--fs-ui);
+  line-height: 1.45;
+}
+
+.provider-steps > li + li {
+  margin-top: var(--s-3);
+}
+
+.provider-steps strong,
+.provider-steps span,
+.provider-steps a {
+  display: block;
+}
+
+.provider-steps strong {
+  font-weight: var(--fw-semibold);
+}
+
+.provider-steps a {
+  width: fit-content;
+  margin-top: var(--s-1);
+}
+
+.provider-problems {
+  display: grid;
+  gap: var(--s-2);
+  margin: var(--s-2) 0 0;
+  font-size: var(--fs-ui);
+  line-height: 1.45;
+}
+
+.provider-problems dt {
+  font-weight: var(--fw-semibold);
+}
+
+.provider-problems dd {
+  margin: 0;
+}
+
+.provider-help > summary {
+  width: fit-content;
+  color: var(--text-normal);
+  font-size: var(--fs-ui);
+  cursor: pointer;
+}
+
+.provider-help > summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.provider-help > .provider-steps {
+  margin-top: var(--s-2);
+}
+
+.oauth-waiting {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.oauth-progress {
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--r-xs);
+  background: var(--bg-active);
+}
+
+.oauth-progress::after {
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: var(--r-xs);
+  background: var(--accent);
+  animation: contacts-progress 1.2s linear infinite;
+  content: '';
+}
+
+@keyframes contacts-progress {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(300%);
+  }
+}
+
+.shell-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  color: var(--text-normal);
+  font-size: var(--fs-ui);
+}
+
+.shell-field > input,
+.shell-field-row > input {
+  height: 32px;
+  padding: 0 var(--s-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-s);
+  background: var(--bg-input);
+  color: var(--text-normal);
+  font: inherit;
+}
+
+.shell-field-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+}
+
+.shell-field-row > input {
+  flex: 1;
+}
+
+.shell-hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-ui-xs);
+  line-height: 1.4;
+}
+
+.shell-help-link {
+  align-self: flex-start;
+  color: var(--accent-text);
+  font-size: var(--fs-ui-xs);
+}
+
+.shell-error {
+  margin: 0;
+  padding: 6px var(--s-2);
+  border-radius: var(--r-s);
+  background: var(--error-bg);
+  color: var(--error);
+  font-size: var(--fs-ui-xs);
+}
+
+.add-account {
+  display: flex;
+  flex-direction: column;
+}

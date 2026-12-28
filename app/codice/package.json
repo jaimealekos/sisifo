@@ -1,0 +1,5 @@
+{
+  "name": "codice",
+  "private": true,
+  "description": "Codice: app de notas estilo Obsidian con sincronización propia. Cada carpeta (core, app, desktop, pwa) es un paquete npm independiente; los paquetes internos se resuelven por ruta (tools/, alias de Vite y paths de TypeScript)."
+}

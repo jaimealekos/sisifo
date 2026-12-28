@@ -1,0 +1,579 @@
+/* Estructura de la ventana y de las pantallas de ui-shell. */
+
+/* Página: la app ocupa la ventana entera y cada zona gestiona su propio desplazamiento (igual que Codice). */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: var(--bg-primary);
+  color: var(--text-normal);
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui);
+}
+
+.app {
+  height: 100vh;
+}
+
+/* Enlace de salto «Ir al calendario» (§11). */
+.skip-link {
+  position: absolute;
+  top: -48px;
+  left: 8px;
+  z-index: calc(var(--z-drawer) + 1);
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--bg-primary);
+  color: var(--text-normal);
+  font-size: var(--fs-ui);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 8px;
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  grid-template-rows: 100vh;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar-slot {
+  display: flex;
+  min-width: 0;
+  outline: none;
+}
+
+.shell.is-sidebar-hidden {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--header-h) minmax(0, 1fr);
+  min-width: 0;
+  background: var(--bg-primary);
+}
+
+/* Primer arranque (§7.7) */
+.first-run {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg-primary);
+}
+
+.first-run-drag {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 48px;
+  flex: none;
+  -webkit-app-region: drag;
+}
+
+.first-run-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+  width: min(400px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  margin: auto;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+/* Proveedores de calendario */
+.provider-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.provider-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-secondary);
+  color: var(--text-normal);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.provider-item:hover,
+.provider-item:focus-visible {
+  border-color: var(--accent);
+}
+
+.provider-name {
+  font-weight: var(--fw-bold);
+}
+
+.provider-description {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.connect-provider {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.connect-provider > button:first-child {
+  align-self: flex-start;
+}
+
+.connect-provider-title {
+  margin: 0;
+  font-size: var(--fs-ui-l);
+  font-weight: var(--fw-bold);
+}
+
+.first-run-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+  border-radius: 16px;
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+
+.first-run-title {
+  margin: 0;
+  font-size: var(--fs-ui-xl);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.011em;
+}
+
+.first-run-subtitle,
+.first-run-help {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: var(--fs-ui);
+}
+
+.first-run-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Campos de formulario reutilizados por las pantallas de shell */
+.shell-form,
+.add-calendar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.shell-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--fs-ui);
+  color: var(--text-normal);
+}
+
+.shell-field > input {
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-input);
+  color: var(--text-normal);
+  font: inherit;
+}
+
+.shell-field-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.shell-field-row > input {
+  flex: 1;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-input);
+  color: var(--text-normal);
+  font: inherit;
+}
+
+.shell-eye {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.shell-hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.shell-help-link {
+  align-self: flex-start;
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.shell-error {
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--error-bg);
+  color: var(--error);
+  font-size: 12px;
+}
+
+/* Ajustes */
+.settings {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  min-height: 400px;
+}
+
+.settings-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 8px;
+  border-right: 1px solid var(--border);
+  background: var(--bg-secondary);
+}
+
+.settings-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-normal);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.settings-tab.is-active {
+  background: var(--bg-active);
+}
+
+.settings-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 32px;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.settings-label {
+  min-width: 96px;
+  color: var(--text-muted);
+  font-size: var(--fs-ui);
+}
+
+.settings-seg {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-m, 6px);
+  background: var(--bg-secondary);
+}
+
+.settings-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--text-normal);
+  font: inherit;
+  cursor: pointer;
+}
+
+.settings-mode.is-active {
+  background: var(--bg-active);
+}
+
+.settings-skins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.settings-skin {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  color: var(--text-normal);
+  font: inherit;
+  cursor: pointer;
+}
+
+.settings-skin.is-active {
+  border-color: var(--accent);
+}
+
+.settings-account {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--text-normal);
+}
+
+.settings-interval {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.settings-interval input {
+  width: 72px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-input);
+  color: var(--text-normal);
+  font: inherit;
+}
+
+.settings-about {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.settings-about-title {
+  margin: 0;
+  font-size: var(--fs-ui-l);
+  font-weight: var(--fw-bold);
+}
+
+/* Conflictos */
+.shell-conflicts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.shell-conflict {
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--bg-secondary);
+}
+
+.shell-conflict-title {
+  margin: 0 0 8px;
+  font-size: var(--fs-ui);
+}
+
+.shell-conflict-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Añadir calendario */
+.add-calendar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 240px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.add-calendar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.add-calendar-row.is-added {
+  opacity: 0.6;
+}
+
+.add-calendar-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+/* Importar un .ics abierto desde Windows */
+.open-target {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.open-target-events {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 260px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.open-target-event {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 12px;
+  padding: 8px;
+  border-radius: 6px;
+  background: var(--bg-secondary);
+}
+
+.open-target-event-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-ui);
+  color: var(--text-normal);
+}
+
+.open-target-event-when {
+  font-size: var(--fs-ui-xs);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.open-target-duplicate {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 0 6px;
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: var(--fs-ui-xs);
+}
+
+/* Google: esperando la autorización (§8.2) */
+.add-calendar-waiting {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.add-calendar-progress {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--bg-active);
+}
+
+.add-calendar-progress::after {
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: add-calendar-progress 1.2s linear infinite;
+  content: '';
+}
+
+@keyframes add-calendar-progress {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(300%);
+  }
+}
+
+/* Cajón de calendarios por debajo de 1024 px (§12) */
+@media (max-width: 1023px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar-slot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: var(--z-drawer);
+    height: 100vh;
+    transform: translateX(-100%);
+    transition: transform var(--dur-drawer) var(--ease-out);
+  }
+
+  .shell.is-drawer-open .sidebar-slot {
+    transform: none;
+    box-shadow: var(--shadow-drawer);
+  }
+
+  .shell-veil {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-drawer) - 1);
+    background: var(--overlay);
+  }
+}
+

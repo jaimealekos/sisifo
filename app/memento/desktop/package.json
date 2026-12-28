@@ -1,0 +1,25 @@
+{
+  "name": "@memento/desktop",
+  "productName": "Memento",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Memento para Windows (Electron): proceso principal, preload y empaquetado.",
+  "main": "out/main/main.cjs",
+  "scripts": {
+    "test": "node --import ../tools/register.mjs --test \"test/*.test.ts\"",
+    "typecheck": "node ../core/node_modules/typescript/bin/tsc --noEmit -p .",
+    "build:renderer": "vite build",
+    "build:main": "vite build --config vite.main.config.ts --mode main && vite build --config vite.main.config.ts --mode preload",
+    "build": "npm run build:renderer && npm run build:main",
+    "package": "npm run build && electron-builder --win --x64 --dir"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.4",
+    "@vitejs/plugin-react": "6.1.2",
+    "electron": "44.5.1",
+    "electron-builder": "26.15.3",
+    "typescript": "6.0.3",
+    "vite": "8.3.2"
+  }
+}

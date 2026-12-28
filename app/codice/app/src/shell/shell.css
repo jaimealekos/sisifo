@@ -1,0 +1,1044 @@
+/* Estilos del shell.
+   Solo variables de los tokens; ningún color literal. */
+
+/* Página: la app ocupa la ventana entera y cada zona gestiona su propio desplazamiento. */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: var(--bg-primary);
+  color: var(--text-normal);
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui);
+}
+
+.desktop {
+  display: grid;
+  grid-template-columns: var(--ribbon-w) auto minmax(0, 1fr) auto;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg-primary);
+  color: var(--text-normal);
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui);
+}
+
+.ribbon {
+  width: var(--ribbon-w);
+  background: var(--bg-ribbon);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: var(--s-3);
+}
+
+.ribbon-top {
+  height: var(--tab-bar-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ribbon-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  align-items: center;
+}
+
+.left-sidebar {
+  width: var(--sidebar-w);
+  min-width: var(--sidebar-min-w);
+  max-width: var(--sidebar-max-w);
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sidebar-tabs {
+  display: flex;
+  height: var(--tab-bar-h);
+  align-items: center;
+  gap: 2px;
+  padding: 0 var(--s-2);
+}
+
+/* Pestañas laterales de solo icono. */
+.sidebar-tab {
+  flex: 0 0 auto;
+  height: var(--tab-bar-h);
+  padding: 0 var(--s-2);
+  border: none;
+  border-radius: var(--r-s);
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.sidebar-tab:hover {
+  background: var(--bg-hover);
+  color: var(--text-normal);
+}
+
+.sidebar-tab.is-active {
+  background: var(--bg-active);
+  color: var(--text-normal);
+}
+
+.sidebar-body {
+  flex: 1;
+  overflow: auto;
+}
+
+.vault-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  height: var(--vault-bar-h);
+  padding: 0 var(--s-2);
+  border-top: 1px solid var(--border);
+}
+
+.vault-button {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  height: var(--btn-h);
+  padding: 0 var(--s-2);
+  border: none;
+  border-radius: var(--r-s);
+  background: transparent;
+  color: var(--text-normal);
+  font: inherit;
+  font-weight: var(--fw-ui-strong);
+  cursor: pointer;
+}
+
+.vault-button:hover {
+  background: var(--bg-hover);
+}
+
+.vault-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.main-area {
+  position: relative;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: var(--tab-bar-h) var(--view-header-h) minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.tab-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  height: var(--tab-bar-h);
+  padding-left: var(--s-3);
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border);
+  -webkit-app-region: drag;
+}
+
+/* En una zona de arrastre Windows se come los clics: todo control de la barra la desactiva. */
+.tab-bar button {
+  -webkit-app-region: no-drag;
+}
+
+/* Controles de ventana de Electron: fuera de la región de
+   arrastre para que Windows entregue el clic a los botones. */
+.window-controls {
+  display: flex;
+  align-self: stretch;
+  -webkit-app-region: no-drag;
+}
+
+.winctl {
+  width: var(--winctl-w);
+  height: var(--tab-bar-h);
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+  -webkit-app-region: no-drag;
+}
+
+.winctl:hover {
+  background: var(--bg-hover);
+  color: var(--text-normal);
+}
+
+.winctl-close:hover {
+  background: var(--winctl-close-bg);
+  color: var(--winctl-close-text);
+}
+
+.tab-strip {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  height: var(--tab-h);
+  min-width: var(--tab-min-w);
+  max-width: var(--tab-max-w);
+  padding: 0 var(--s-2) 0 var(--s-3);
+  border-radius: var(--r-tab);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.tab.is-active {
+  background: var(--bg-active);
+  color: var(--text-normal);
+}
+
+.tab-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tab-close {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  border-radius: var(--r-s);
+}
+
+.tab-spacer {
+  flex: 1;
+  min-width: var(--s-4);
+  align-self: stretch;
+}
+
+.view-header {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  height: var(--view-header-h);
+  padding: 0 var(--s-2);
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border);
+}
+
+.view-path {
+  flex: 1;
+  text-align: center;
+  color: var(--text-muted);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.view-path-name {
+  color: var(--text-normal);
+  font-weight: var(--fw-ui-strong);
+}
+
+.view-path-sep {
+  color: var(--text-faint);
+  margin: 0 var(--s-1);
+}
+
+.view-header-actions {
+  display: flex;
+  gap: var(--s-1);
+}
+
+.note-view {
+  position: relative;
+  min-height: 0;
+  /* clip, no hidden: hidden se puede desplazar por código (scrollIntoView) y oculta el arranque de la nota */
+  overflow: clip;
+  background: var(--bg-primary);
+}
+
+.note-scroll {
+  box-sizing: border-box;
+  height: 100%;
+  overflow: auto;
+  max-width: calc(var(--line-width) + 2 * var(--editor-pad-x));
+  margin: 0 auto;
+  padding: var(--editor-pad-top) var(--editor-pad-x) var(--editor-pad-bottom);
+}
+
+.editor-host {
+  min-height: 200px;
+}
+
+.inline-title {
+  font-size: var(--fs-inline-title);
+  font-weight: var(--fw-heading);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+  margin: 0 0 0.5em;
+  color: var(--inline-title-color);
+}
+
+.inline-title-text {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  cursor: text;
+  text-align: left;
+}
+
+.properties-card {
+  background: var(--props-bg);
+  border-radius: var(--r-m);
+  padding: var(--s-3) var(--s-3) var(--s-2);
+  margin-bottom: var(--s-4);
+}
+
+.properties-header {
+  font-size: var(--fs-ui-s);
+  font-weight: var(--fw-semibold);
+  color: var(--text-muted);
+  margin-bottom: var(--s-2);
+}
+
+.properties-row {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  min-height: 30px;
+  align-items: center;
+}
+
+.properties-key {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.properties-value {
+  margin: 0;
+}
+
+.reader {
+  color: var(--text-normal);
+}
+
+.status-bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  height: var(--status-h);
+  padding: 0 var(--s-3);
+  background: var(--bg-primary);
+  color: var(--text-faint);
+  font-size: var(--fs-ui-s);
+  z-index: var(--z-status);
+}
+
+.status-sync-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  height: var(--status-h);
+  padding: 0 var(--s-2);
+  background: var(--bg-primary);
+  color: var(--text-faint);
+  font-size: var(--fs-ui-s);
+  z-index: var(--z-status);
+}
+
+.status-sync {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 20px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border-radius: var(--r-s);
+  padding: 0 var(--s-1);
+}
+
+.status-sync:hover {
+  background: var(--bg-hover);
+  color: var(--text-normal);
+}
+
+.status-sync.is-warning {
+  color: var(--text-normal);
+  font-weight: var(--fw-medium);
+}
+
+.sync-icon {
+  flex: none;
+}
+
+.sync-icon.is-success {
+  color: var(--success);
+}
+
+.sync-icon.is-active {
+  color: var(--accent-text);
+  animation: cod-spin var(--dur-spin-sync) linear infinite;
+}
+
+.sync-icon.is-muted {
+  color: var(--text-muted);
+}
+
+.sync-icon.is-warning {
+  color: var(--warning);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sync-icon.is-active {
+    animation: none;
+  }
+}
+
+.right-sidebar {
+  width: var(--right-open-w);
+  background: var(--bg-secondary);
+  border-left: 1px solid var(--border);
+  overflow: auto;
+}
+
+.right-header,
+.outline-empty {
+  padding: var(--s-3);
+  color: var(--text-muted);
+  font-size: var(--fs-ui-s);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+}
+
+.outline-row {
+  display: block;
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  text-align: left;
+  padding: 4px var(--s-3);
+  line-height: var(--lh-ui);
+  font: inherit;
+  cursor: pointer;
+}
+
+.outline-row:hover {
+  background: var(--bg-hover);
+  color: var(--text-normal);
+}
+
+.outline-level-2 { padding-left: calc(var(--s-3) + var(--indent)); }
+.outline-level-3 { padding-left: calc(var(--s-3) + 2 * var(--indent)); }
+.outline-level-4 { padding-left: calc(var(--s-3) + 3 * var(--indent)); }
+.outline-level-5 { padding-left: calc(var(--s-3) + 4 * var(--indent)); }
+.outline-level-6 { padding-left: calc(var(--s-3) + 5 * var(--indent)); }
+
+.search-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.search-header {
+  padding: var(--s-2);
+}
+
+.search-input {
+  width: 100%;
+  height: var(--btn-h);
+  padding: 0 var(--s-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-s);
+  background: var(--bg-input);
+  color: var(--text-normal);
+  font: inherit;
+}
+
+.search-tools {
+  display: flex;
+  gap: var(--s-1);
+  margin-top: var(--s-1);
+}
+
+.search-empty,
+.search-no-results {
+  padding: var(--s-4);
+  color: var(--text-faint);
+}
+
+.search-summary {
+  padding: var(--s-1) var(--s-3) var(--s-2);
+  color: var(--text-muted);
+  font-size: var(--fs-ui-s);
+}
+
+.search-file {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  border: none;
+  background: transparent;
+  color: var(--text-normal);
+  font: inherit;
+  font-weight: var(--fw-ui-strong);
+  padding: 4px var(--s-2);
+  line-height: var(--lh-ui);
+  cursor: pointer;
+}
+
+.search-hit {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: var(--fs-ui-s);
+  padding: var(--s-1) var(--s-2) var(--s-1) var(--s-5);
+  border-radius: var(--r-s);
+  cursor: pointer;
+}
+
+.search-hit:hover {
+  background: var(--bg-hover);
+}
+
+.search-hit mark {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border-radius: var(--r-xs);
+}
+
+.palette-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  z-index: var(--z-modal);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.palette {
+  width: 640px;
+  max-width: calc(100vw - 32px);
+  margin-top: var(--prompt-top);
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--r-l);
+  box-shadow: var(--shadow-modal);
+  overflow: hidden;
+}
+
+.palette-input-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  height: 52px;
+  padding: 0 var(--s-4);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.palette-input {
+  flex: 1;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-normal);
+  font: inherit;
+  font-size: var(--fs-ui-l);
+  outline: none;
+}
+
+.palette-list {
+  max-height: 368px;
+  overflow: auto;
+  padding: var(--s-2);
+}
+
+.palette-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  width: 100%;
+  height: 36px;
+  padding: 0 var(--s-3);
+  border: none;
+  border-radius: var(--r-s);
+  background: transparent;
+  color: var(--text-normal);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.palette-row.is-selected {
+  background: var(--bg-active);
+}
+
+.palette-row-name {
+  flex: 1;
+}
+
+.palette-row-path,
+.palette-key {
+  color: var(--text-muted);
+  font-size: var(--fs-ui-s);
+}
+
+.palette-no-match {
+  padding: var(--s-3) var(--s-4);
+  color: var(--text-muted);
+}
+
+.palette-footer {
+  display: flex;
+  gap: var(--s-4);
+  align-items: center;
+  height: 36px;
+  padding: 0 var(--s-4);
+  border-top: 1px solid var(--border);
+  color: var(--text-faint);
+  font-size: var(--fs-ui-s);
+}
+
+/* Zona segura del iPhone (notch, isla y barra de inicio): con viewport-fit=cover y la barra
+   de estado translúcida, el contenido empezaría debajo del notch. En escritorio env() vale 0. */
+.mobile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100vh;
+  height: 100dvh;
+  padding: var(--safe-top) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
+  overflow: hidden;
+  background: var(--bg-primary);
+  color: var(--text-normal);
+}
+
+.mobile-top-bar {
+  display: flex;
+  align-items: center;
+  height: var(--m-top-h);
+  padding: 0 6px;
+}
+
+.mobile-title {
+  flex: 1;
+  text-align: center;
+  font-size: var(--m-fs-title);
+  font-weight: var(--fw-semibold);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mobile-sync {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  background: transparent;
+  color: inherit;
+}
+
+.mobile-content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.mobile-bottom-bar,
+.mobile-format-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: var(--m-bottom-h);
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+}
+
+/* La barra de formato va pegada al teclado; solo la inferior deja sitio a la barra de inicio. */
+.mobile-bottom-bar {
+  box-sizing: border-box;
+  height: calc(var(--m-bottom-h) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.mobile-btn {
+  min-width: var(--hit-touch);
+  min-height: var(--hit-touch);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.mobile-tab-count {
+  border: 2px solid currentColor;
+  border-radius: var(--r-s);
+  padding: 0 4px;
+  font-size: var(--fs-ui-s);
+  font-weight: var(--fw-bold);
+}
+
+.mobile-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  z-index: var(--z-drawer);
+}
+
+.mobile-drawer {
+  width: var(--m-drawer-w);
+  max-width: var(--m-drawer-max);
+  height: 100%;
+  background: var(--bg-secondary);
+  border-radius: 0 var(--r-l) var(--r-l) 0;
+  box-shadow: var(--shadow-drawer);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding-top: var(--safe-top);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.mobile-drawer-sync {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--s-3);
+  border: none;
+  border-top: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: var(--fs-ui-s);
+  text-align: left;
+  cursor: pointer;
+}
+
+.tab-switcher {
+  position: fixed;
+  inset: 0;
+  padding: var(--safe-top) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  background: var(--bg-primary);
+  z-index: var(--z-modal);
+  display: flex;
+  flex-direction: column;
+}
+
+.tab-switcher-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--s-3);
+}
+
+.tab-switcher-title {
+  font-size: var(--m-fs-title);
+  font-weight: var(--fw-semibold);
+}
+
+.tab-switcher-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+  padding: var(--s-3);
+  overflow: auto;
+}
+
+.tab-card {
+  border: 1px solid var(--border);
+  border-radius: var(--r-m);
+  min-height: 120px;
+  padding: var(--s-2);
+}
+
+.tab-card.is-active {
+  box-shadow: 0 0 0 2px var(--accent);
+  border-color: transparent;
+}
+
+.tab-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.format-separator {
+  width: 1px;
+  height: 24px;
+  background: var(--border);
+}
+
+.image-view {
+  display: flex;
+  justify-content: center;
+}
+
+.image-view-img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--r-s);
+}
+
+.empty-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: var(--s-2);
+  color: var(--text-muted);
+}
+
+.empty-tab-title {
+  font-size: var(--fs-ui-l);
+  color: var(--text-normal);
+  margin: 0;
+}
+
+.note-unsupported {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-3);
+}
+
+@media (pointer: coarse) {
+  .icon-btn-md {
+    width: var(--hit-touch);
+    height: var(--hit-touch);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}
+
+/* Barras de desplazamiento de la app: estrechas, sin flechas,
+   pista transparente y pulgar con los tokens del tema. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border: 2px solid transparent;
+  border-radius: 5px;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+}
+
+/* Dentro de la vista de nota manda la columna: el editor no repite ancho.
+   El velo de foco (theme.ts) debe rodear el texto, no pisarlo: el contenido lleva --s-2 de relleno
+   y el área se ensancha --s-2 por cada lado para que la columna del texto no se mueva. */
+.note-scroll .cm-editor {
+  margin-left: calc(-1 * var(--s-2));
+  margin-right: calc(-1 * var(--s-2));
+}
+
+.note-scroll .cm-editor .cm-content {
+  padding-left: var(--s-2);
+  padding-right: var(--s-2);
+  padding-top: var(--s-2);
+  max-width: none;
+}
+
+/* El borde del área queda --s-2 a la izquierda del texto: el filo de luz sube de -10px a -2px y conserva 8 px de aire. */
+.note-scroll .cm-editor::before {
+  left: -2px;
+}
+
+/* Píldora de reanudación del iPhone.
+   Flota bajo la barra superior, centrada, sin tapar la nota más que su altura. */
+.mobile-sync-progress {
+  position: absolute;
+  top: calc(var(--safe-top) + var(--m-top-h));
+  left: 0;
+  right: 0;
+  height: 2px;
+  pointer-events: none;
+  z-index: var(--z-status);
+}
+
+.mobile-sync-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 200ms var(--ease-out);
+}
+
+.resume-pill {
+  position: absolute;
+  top: calc(var(--safe-top) + var(--m-top-h) + 6px);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  /* Fondo sólido y sombra corta: el desenfoque de fondo dejaba en Safari
+     de iOS un fantasma difuminado sobre la barra superior. */
+  background: var(--bg-elevated);
+  box-shadow: 0 1px 2px var(--shadow-near);
+  color: var(--text-normal);
+  font: inherit;
+  font-size: var(--fs-ui-xs);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  z-index: var(--z-status);
+  animation: cod-resume-pill-in 180ms var(--ease-out);
+}
+
+.resume-pill.is-out {
+  animation: cod-resume-pill-out 300ms var(--ease-out) forwards;
+}
+
+.resume-pill-icon,
+.resume-pill-ring {
+  flex: none;
+}
+
+.resume-pill-icon.is-accent,
+.resume-pill-ring {
+  color: var(--accent);
+}
+
+.resume-pill-icon.is-green {
+  color: var(--color-green);
+}
+
+.resume-pill-icon.is-muted {
+  color: var(--text-muted);
+}
+
+.resume-pill-icon.is-orange {
+  color: var(--color-orange);
+}
+
+.resume-pill-icon.is-spin {
+  animation: cod-spin var(--dur-spin-sync) linear infinite;
+}
+
+@keyframes cod-resume-pill-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -6px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes cod-resume-pill-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cod-resume-pill-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-pill {
+    animation: cod-resume-pill-fade 180ms var(--ease-out);
+  }
+
+  .resume-pill.is-out {
+    animation: cod-resume-pill-out 300ms var(--ease-out) forwards;
+  }
+
+  .resume-pill-icon.is-spin {
+    animation: none;
+  }
+
+  .mobile-sync-progress-fill {
+    transition: none;
+  }
+}
+

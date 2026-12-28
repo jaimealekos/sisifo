@@ -1,0 +1,4 @@
+* text=auto
+*.ics -text
+*.xml -text
+*.ts text eol=lf

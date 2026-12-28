@@ -1,0 +1,22 @@
+{
+  "name": "@contactos/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Núcleo de Contactos: modelo común, utilidades y contrato de fuentes.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./node": "./src/node.ts"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "@types/node": "26.6.4",
+    "typescript": "6.0.3"
+  },
+  "dependencies": {
+    "fast-xml-parser": "5.11.2"
+  }
+}

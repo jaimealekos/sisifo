@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "@contactos/core": ["../core/src/index.ts"],
+      "@contactos/core/node": ["../core/src/node.ts"],
+      "@contactos/app/platform": ["../app/src/platform.ts"],
+      "@memento/desktop/host/*": ["../../memento/desktop/src/host/*.ts"],
+      "@memento/core": ["../../memento/core/src/index.ts"],
+      "@memento/core/node": ["../../memento/core/src/node.ts"]
+    }
+  },
+  "include": ["src", "test"]
+}

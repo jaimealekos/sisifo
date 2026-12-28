@@ -1,0 +1,19 @@
+# codice-server en NAS (Container Manager). Ver docs/despliegue-nas.md.
+# Va en /volume1/docker/codice/ junto al binario codice-server-linux-amd64.
+services:
+  codice:
+    image: alpine:3.22
+    container_name: codice
+    command: /app/codice-server-linux-amd64
+    restart: unless-stopped
+    environment:
+      - TZ=Europe/Madrid
+      - CODICE_MODE=tsnet
+      - CODICE_DATA=/data
+      - CODICE_HOSTNAME=codice
+      - CODICE_STATIC=/app/pwa
+      - CODICE_ALLOWED_USERS=usuario@ejemplo.com
+    volumes:
+      - /volume1/docker/codice/codice-server-linux-amd64:/app/codice-server-linux-amd64:ro
+      - /volume1/docker/codice/data:/data
+      - /volume1/docker/codice/pwa:/app/pwa:ro

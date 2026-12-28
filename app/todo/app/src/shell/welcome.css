@@ -1,0 +1,105 @@
+/* Bienvenida. Estructura y medidas de codice dialogs.css. */
+
+.welcome-frame {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg-primary);
+}
+
+.welcome-drag {
+  display: flex;
+  height: var(--header-h);
+  -webkit-app-region: drag;
+}
+
+.welcome-drag-spacer {
+  flex: 1 1 auto;
+}
+
+.welcome-drag button {
+  -webkit-app-region: no-drag;
+}
+
+.welcome {
+  box-sizing: border-box;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-primary);
+  color: var(--text-normal);
+}
+
+.welcome-column {
+  width: var(--modal-w-s);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.welcome-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r-l);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-ui);
+  font-size: 32px;
+  font-weight: var(--fw-bold);
+  color: var(--text-on-accent);
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+  margin-bottom: 12px;
+}
+
+.welcome-title {
+  font-size: var(--fs-ui-xl);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.welcome-version {
+  font-size: var(--fs-ui-s);
+  color: var(--text-muted);
+  margin: 4px 0 24px;
+}
+
+.welcome-column .notice {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.welcome-options {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.welcome-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.welcome-option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.welcome-option-title {
+  font-size: var(--fs-ui);
+  font-weight: var(--fw-semibold);
+}
+
+.welcome-option-description {
+  font-size: var(--fs-ui-s);
+  color: var(--text-muted);
+}

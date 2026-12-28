@@ -1,0 +1,13 @@
+# Empaquetado de Codice para Windows x64: carpeta sin instalador (`dir`).
+appId: com.jaimealekos.codice
+productName: Codice
+directories:
+  output: C:\sisifo\build\codice\out\desktop
+  buildResources: build
+files:
+  - out/**
+  - package.json
+win:
+  target:
+    - dir
+  icon: build/icon.ico

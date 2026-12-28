@@ -1,0 +1,33 @@
+{
+  "name": "@todo/app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Interfaz React de To-do.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./platform": "./src/platform.ts"
+  },
+  "scripts": {
+    "test": "node --import ../tools/register.mjs --test \"test/**/*.test.ts\" \"test/**/*.test.tsx\"",
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "5.3.0",
+    "lucide-react": "1.52.0",
+    "lucide-static": "1.52.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@happy-dom/global-registrator": "20.14.5",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.7",
+    "@types/node": "26.6.4",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "happy-dom": "20.14.5",
+    "typescript": "6.0.3"
+  }
+}

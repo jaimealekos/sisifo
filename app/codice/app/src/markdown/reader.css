@@ -1,0 +1,334 @@
+/* Estilos del lector de markdown.
+   Se importa una vez por la app; los tokens --syn-*, --callout-* y de markdown
+   vienen de tokens.css. Todas las medidas en px se escalan con el zoom de la app. */
+
+.markdown-reader {
+  font-family: var(--font-text);
+  font-size: var(--fs-text);
+  line-height: var(--lh-text);
+  color: var(--text-normal);
+  overflow-wrap: break-word;
+}
+
+.markdown-reader > * + * {
+  margin-top: var(--p-spacing);
+}
+
+/* Justificado (§1.4): en los párrafos; nunca en listas, citas, tablas, código ni callouts. */
+.markdown-reader p { text-align: justify; }
+.markdown-reader li,
+.markdown-reader blockquote,
+.markdown-reader table,
+.markdown-reader pre,
+.markdown-reader .callout { text-align: left; }
+
+/* 7.1 Títulos (§1.4) */
+.markdown-reader h1,
+.markdown-reader h2,
+.markdown-reader h3,
+.markdown-reader h4,
+.markdown-reader h5,
+.markdown-reader h6 {
+  font-weight: var(--fw-semibold);
+}
+.markdown-reader h1 { font-size: var(--fs-h1); font-weight: var(--fw-bold); line-height: var(--lh-h1); letter-spacing: var(--ls-h1); color: var(--h1-color); margin-top: var(--mt-h1); }
+.markdown-reader h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: var(--ls-h2); color: var(--h2-color); margin-top: var(--mt-h2); }
+.markdown-reader h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: var(--ls-h3); color: var(--h3-color); margin-top: var(--mt-h3); }
+.markdown-reader h4 { font-size: var(--fs-h4); line-height: var(--lh-h4); letter-spacing: var(--ls-h4); color: var(--h4-color); margin-top: var(--mt-h4); }
+.markdown-reader h5 { font-size: var(--fs-h5); line-height: var(--lh-h5); letter-spacing: var(--ls-h5); color: var(--h5-color); margin-top: var(--mt-h5); }
+.markdown-reader h6 { font-size: var(--fs-h6); line-height: var(--lh-h6); letter-spacing: var(--ls-h6); color: var(--h6-color); margin-top: var(--mt-h6); }
+.markdown-reader > h1:first-child,
+.markdown-reader > h2:first-child,
+.markdown-reader > h3:first-child,
+.markdown-reader > h4:first-child,
+.markdown-reader > h5:first-child,
+.markdown-reader > h6:first-child { margin-top: 0; }
+.markdown-reader h1 + *,
+.markdown-reader h2 + *,
+.markdown-reader h3 + *,
+.markdown-reader h4 + *,
+.markdown-reader h5 + *,
+.markdown-reader h6 + * { margin-top: var(--after-heading); }
+
+/* 7.2 Texto en línea */
+.markdown-reader strong { font-weight: var(--fw-bold); color: var(--bold-color); }
+.markdown-reader em { font-style: italic; color: var(--italic-color); }
+.markdown-reader del { text-decoration: line-through; }
+.markdown-reader mark {
+  background: var(--highlight-bg);
+  color: var(--text-normal);
+  border-radius: var(--r-xs);
+  padding: 0 0.1em;
+  box-decoration-break: clone;
+}
+.markdown-reader mark a,
+.markdown-reader mark .tag {
+  color: var(--text-normal);
+  text-decoration: underline 1px;
+}
+.markdown-reader kbd {
+  font-family: var(--font-mono);
+  font-size: var(--fs-code);
+  padding: 0 0.4em;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: var(--r-xs);
+  background: var(--code-bg);
+  color: var(--code-text);
+}
+
+/* 7.3 Enlaces y etiquetas */
+.markdown-reader a.internal-link {
+  color: var(--link-color);
+  text-decoration: underline 1px;
+  text-decoration-color: color-mix(in srgb, var(--link-color) 45%, transparent);
+  text-underline-offset: 0.18em;
+}
+.markdown-reader a.internal-link:hover { text-decoration-thickness: 2px; text-decoration-color: var(--link-color); }
+.markdown-reader a.internal-link.is-unresolved {
+  color: var(--link-unresolved-color);
+  text-decoration: underline dotted 1px;
+  text-decoration-color: var(--link-unresolved-color);
+}
+.markdown-reader a.external-link {
+  color: var(--link-external-color);
+  text-decoration: underline 1px;
+  text-decoration-color: color-mix(in srgb, var(--link-external-color) 45%, transparent);
+  text-underline-offset: 0.18em;
+}
+.markdown-reader a.external-link::after {
+  content: "";
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: 0.15em;
+  vertical-align: -0.05em;
+  background: currentColor;
+  -webkit-mask: no-repeat center / contain;
+  mask: no-repeat center / contain;
+}
+.markdown-reader .tag {
+  display: inline-block;
+  color: var(--tag-color);
+  font-size: var(--fs-tag);
+  line-height: var(--lh-code);
+  background: var(--tag-bg);
+  border-radius: 2em;
+  padding: 0 0.55em;
+  text-decoration: none;
+}
+.markdown-reader .tag:hover { text-decoration: underline 1px; }
+
+/* 7.4 Listas y tareas */
+.markdown-reader ul,
+.markdown-reader ol { padding-left: var(--list-indent); }
+.markdown-reader li + li { margin-top: var(--li-spacing); }
+.markdown-reader ul { list-style: disc; }
+.markdown-reader ul ul { list-style: circle; }
+.markdown-reader ul ul ul { list-style: square; }
+.markdown-reader li::marker { color: var(--list-marker-color); }
+.markdown-reader .task-list-item { list-style: none; }
+.markdown-reader .task-list-item-checkbox {
+  width: 1em;
+  height: 1em;
+  margin: 0 0.55em 0 0;
+  vertical-align: -0.15em;
+  border: 1.5px solid var(--checkbox-border);
+  border-radius: var(--r-s);
+  background: var(--bg-primary);
+  appearance: none;
+  cursor: pointer;
+}
+.markdown-reader .task-list-item-checkbox:checked {
+  background: var(--checkbox-checked);
+  border-color: var(--checkbox-checked);
+}
+/* Marca de la casilla marcada. */
+.markdown-reader .task-list-item-checkbox:checked::after {
+  content: "";
+  display: block;
+  width: 0.28em;
+  height: 0.55em;
+  margin: -0.05em auto 0;
+  border: solid var(--checkbox-mark);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.markdown-reader .task-list-item.is-checked > p,
+.markdown-reader .task-list-item.is-checked { color: var(--text-muted); }
+.markdown-reader .task-list-item.is-checked { text-decoration: line-through; text-decoration-color: var(--text-faint); }
+
+/* 7.5 Citas */
+.markdown-reader blockquote {
+  border-left: var(--quote-w) solid var(--blockquote-border);
+  padding-left: var(--quote-pad);
+  color: var(--blockquote-color);
+  font-style: italic;
+}
+
+/* 7.6 Callouts */
+.markdown-reader .callout {
+  border-radius: var(--r-m);
+  padding: 12px 12px 12px 24px;
+  background: var(--callout-note-bg);
+}
+.markdown-reader .callout-content { margin-top: 0.35em; color: var(--text-normal); }
+.markdown-reader .callout-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: var(--fw-semibold);
+  line-height: 1.3;
+  color: var(--callout-note);
+  cursor: default;
+  list-style: none;
+}
+.markdown-reader summary.callout-title { cursor: pointer; }
+.markdown-reader .callout-icon { display: inline-flex; }
+.markdown-reader .callout-icon svg { width: 1.1em; height: 1.1em; }
+.markdown-reader .callout-fold { display: inline-flex; margin-left: auto; transition: transform var(--dur-fast); }
+.markdown-reader details.callout:not([open]) .callout-fold { transform: rotate(-90deg); }
+
+.markdown-reader .callout[data-callout="note"] { --callout-accent: var(--callout-note); background: var(--callout-note-bg); }
+.markdown-reader .callout[data-callout="abstract"] { --callout-accent: var(--callout-abstract); background: var(--callout-abstract-bg); }
+.markdown-reader .callout[data-callout="info"] { --callout-accent: var(--callout-info); background: var(--callout-info-bg); }
+.markdown-reader .callout[data-callout="todo"] { --callout-accent: var(--callout-todo); background: var(--callout-todo-bg); }
+.markdown-reader .callout[data-callout="tip"] { --callout-accent: var(--callout-tip); background: var(--callout-tip-bg); }
+.markdown-reader .callout[data-callout="success"] { --callout-accent: var(--callout-success); background: var(--callout-success-bg); }
+.markdown-reader .callout[data-callout="question"] { --callout-accent: var(--callout-question); background: var(--callout-question-bg); }
+.markdown-reader .callout[data-callout="warning"] { --callout-accent: var(--callout-warning); background: var(--callout-warning-bg); }
+.markdown-reader .callout[data-callout="failure"] { --callout-accent: var(--callout-failure); background: var(--callout-failure-bg); }
+.markdown-reader .callout[data-callout="danger"] { --callout-accent: var(--callout-danger); background: var(--callout-danger-bg); }
+.markdown-reader .callout[data-callout="bug"] { --callout-accent: var(--callout-bug); background: var(--callout-bug-bg); }
+.markdown-reader .callout[data-callout="example"] { --callout-accent: var(--callout-example); background: var(--callout-example-bg); }
+.markdown-reader .callout[data-callout="quote"] { --callout-accent: var(--callout-quote); background: var(--callout-quote-bg); }
+.markdown-reader .callout .callout-title { color: var(--callout-accent); }
+
+/* 7.7 Código */
+.markdown-reader code { font-family: var(--font-mono); font-size: var(--fs-code); }
+.markdown-reader :not(pre) > code {
+  background: var(--code-bg);
+  color: var(--code-text);
+  border-radius: var(--r-s);
+  padding: 0.12em 0.35em;
+}
+.markdown-reader pre.code-block {
+  position: relative;
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: var(--r-m);
+  padding: 16px;
+  overflow-x: auto;
+  tab-size: 4;
+}
+.markdown-reader pre.code-block code {
+  font-family: var(--font-mono);
+  font-size: var(--fs-code);
+  line-height: var(--lh-code);
+  color: var(--code-text);
+  white-space: pre;
+}
+.markdown-reader .code-language {
+  position: absolute;
+  top: 8px;
+  right: 44px;
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui-xs);
+  color: var(--text-muted);
+}
+.markdown-reader .copy-code {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--r-s);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0;
+}
+.markdown-reader pre.code-block:hover .copy-code,
+.markdown-reader .copy-code:focus-visible { opacity: 1; }
+.markdown-reader .copy-code svg { width: 15px; height: 15px; }
+
+/* Clases tok-* del coloreado Lezer → tokens --syn-* */
+.markdown-reader .tok-comment { color: var(--syn-comment); font-style: italic; }
+.markdown-reader .tok-keyword { color: var(--syn-keyword); }
+.markdown-reader .tok-string { color: var(--syn-string); }
+.markdown-reader .tok-func { color: var(--syn-func); }
+.markdown-reader .tok-var { color: var(--syn-var); }
+.markdown-reader .tok-value { color: var(--syn-value); }
+.markdown-reader .tok-type { color: var(--syn-type); }
+.markdown-reader .tok-operator { color: var(--syn-operator); }
+.markdown-reader .tok-punct { color: var(--syn-punct); }
+.markdown-reader .tok-tag { color: var(--syn-tag); }
+.markdown-reader .tok-attr { color: var(--syn-attr); }
+.markdown-reader .tok-meta { color: var(--syn-comment); }
+
+/* 7.8 Tablas */
+.markdown-reader table {
+  border-collapse: collapse;
+  min-width: 100%;
+  font-size: var(--fs-table);
+  line-height: 1.45;
+}
+.markdown-reader th,
+.markdown-reader td {
+  padding: var(--cell-pad);
+  vertical-align: top;
+  border-bottom: 1px solid var(--table-border);
+}
+.markdown-reader th {
+  color: var(--table-header-color);
+  font-weight: var(--fw-semibold);
+  border-bottom: 1.5px solid var(--table-header-border);
+}
+.markdown-reader tr:last-child td { border-bottom: 0; }
+
+/* 7.9 Reglas, imágenes, incrustaciones y notas al pie */
+.markdown-reader hr { border: 0; border-top: 1px solid var(--hr-color); margin: var(--hr-margin) 0; }
+.markdown-reader img { display: block; max-width: 100%; height: auto; border-radius: var(--r-s); }
+.markdown-reader .image-missing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 80px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-s);
+  color: var(--text-muted);
+  font-size: var(--fs-ui);
+}
+.markdown-reader .image-missing svg { width: 20px; height: 20px; color: var(--text-faint); }
+.markdown-reader .internal-embed {
+  border-left: 2px solid var(--embed-border);
+  padding: 4px 0 4px 16px;
+}
+.markdown-reader .internal-embed-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-ui-s);
+  color: var(--text-muted);
+}
+.markdown-reader .internal-embed-open {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.markdown-reader .internal-embed-open svg { width: 14px; height: 14px; }
+.markdown-reader .internal-embed-loading { color: var(--text-muted); font-style: italic; }
+.markdown-reader .footnote-backref { color: var(--link-color); text-decoration: none; }

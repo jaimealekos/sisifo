@@ -1,0 +1,2 @@
+/* Los componentes comunes viven en @suite/ui; aquí solo se enlazan. */
+@import "../../../../suite-ui/src/components/components.css";

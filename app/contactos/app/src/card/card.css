@@ -1,0 +1,122 @@
+/* Ficha de contacto: cabecera, campos con valor y acciones. */
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--contacts-card-max-w);
+  padding: var(--s-5);
+}
+
+.contact-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-4);
+}
+
+.contact-card-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-card-title h2 {
+  margin: 0;
+  font-size: var(--fs-ui-xl);
+  font-weight: var(--fw-bold);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.contact-card-subtitle,
+.contact-card-meta {
+  margin: var(--s-1) 0 0;
+  color: var(--text-muted);
+  font-size: var(--fs-ui-s);
+}
+
+.contact-card-meta {
+  color: var(--text-faint);
+  font-size: var(--fs-ui-xs);
+}
+
+.contact-card-buttons {
+  display: flex;
+  flex: none;
+  gap: var(--s-2);
+}
+
+.contact-readonly {
+  margin: 0;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-s);
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+  font-size: var(--fs-ui-s);
+}
+
+.card-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.card-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card-field-label {
+  color: var(--text-muted);
+  font-size: var(--fs-ui-xs);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+}
+
+.card-field-value {
+  color: var(--text-normal);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.card-action-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.card-actions {
+  display: flex;
+  flex: none;
+  gap: var(--s-1);
+}
+
+.contact-action {
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-s);
+  background: var(--control);
+  color: var(--text-normal);
+  font: inherit;
+  font-size: var(--fs-ui-xs);
+  cursor: pointer;
+}
+
+.contact-action:hover {
+  background: var(--control-hover);
+}
+
+.card-feedback {
+  margin: 0;
+  color: var(--success);
+  font-size: var(--fs-ui-s);
+}
+
+.contact-card .notice {
+  box-shadow: none;
+}

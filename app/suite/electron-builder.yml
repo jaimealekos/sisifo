@@ -1,0 +1,36 @@
+# Empaquetado de Sísifo para Windows x64: carpeta portátil (`dir`) e instalador por usuario
+# (`nsis`, con `scripts/build.ps1 -Instalador`).
+# `out/apps`, `out/rail` y `out/versions.json` van a `resources/` (extraResources),
+# que es donde los busca `suite/src/main.ts`; el icono, a `resources/sisifo.ico`.
+appId: com.jaimealekos.sisifo
+productName: Sísifo
+directories:
+  buildResources: resources
+files:
+  - out/main/**
+  - package.json
+extraResources:
+  - from: out/apps
+    to: apps
+  - from: out/rail
+    to: rail
+  - from: out/versions.json
+    to: versions.json
+  - from: resources/sisifo.ico
+    to: sisifo.ico
+  - from: ../LICENSE
+    to: LICENSE
+  - from: ../TERCEROS.md
+    to: TERCEROS.md
+win:
+  target:
+    - dir
+  executableName: Sisifo
+  icon: resources/sisifo.ico
+nsis:
+  oneClick: true
+  perMachine: false
+  artifactName: Sisifo-${version}-instalador.${ext}
+  include: resources/installer.nsh
+  createDesktopShortcut: false
+  deleteAppDataOnUninstall: false

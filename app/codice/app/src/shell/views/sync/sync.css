@@ -1,0 +1,611 @@
+/* Vista «Sincronización».
+   Solo tokens de app/src/theme/tokens.css; ningún color literal. */
+
+.sync-view {
+  flex: 1;
+  min-height: 0;
+  background: var(--bg-primary);
+}
+
+.sync-scroll {
+  height: 100%;
+  overflow: auto;
+}
+
+.sync-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--s-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+
+/* a) Cabecera de salud */
+.sync-health {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+}
+
+.sync-pulse {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 6px;
+  border-radius: var(--r-pill);
+  background: var(--text-faint);
+}
+
+.sync-pulse.is-ok {
+  background: var(--color-green);
+}
+
+.sync-pulse.is-active {
+  background: var(--accent);
+}
+
+.sync-pulse.is-offline {
+  background: var(--text-faint);
+}
+
+.sync-pulse.is-warning {
+  background: var(--color-orange);
+}
+
+.sync-pulse.is-pulsing {
+  animation: sync-pulse 1.6s var(--ease-out) infinite;
+}
+
+.sync-health-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.sync-health-title {
+  margin: 0;
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+}
+
+.sync-health-sub {
+  margin: var(--s-1) 0 0;
+  color: var(--text-muted);
+  font-size: var(--fs-ui-s);
+}
+
+.sync-health-actions {
+  display: flex;
+  gap: var(--s-2);
+  flex: none;
+}
+
+/* b) Barra de proporción y leyenda */
+.sync-proportion-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.sync-proportion {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  border-radius: var(--r-s);
+  overflow: hidden;
+  background: var(--bg-secondary);
+}
+
+.sync-seg {
+  min-width: 2px;
+}
+
+.sync-seg.is-synced {
+  background: color-mix(in srgb, var(--color-green) 70%, transparent);
+}
+
+.sync-seg.is-pending {
+  background: var(--accent);
+}
+
+.sync-seg.is-failed {
+  background: var(--color-orange);
+}
+
+.sync-seg.is-conflict {
+  background: repeating-linear-gradient(45deg, var(--color-orange) 0 4px, transparent 4px 8px);
+}
+
+.sync-seg.is-excluded {
+  background: color-mix(in srgb, var(--text-faint) 35%, transparent);
+}
+
+.sync-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+.sync-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: var(--fs-ui-s);
+  cursor: pointer;
+  border-radius: var(--r-xs);
+  padding: 2px 4px;
+}
+
+.sync-legend-item:hover,
+.sync-legend-item.is-active {
+  background: var(--bg-hover);
+  color: var(--text-normal);
+}
+
+.sync-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  flex: none;
+}
+
+.sync-dot.is-synced {
+  background: color-mix(in srgb, var(--color-green) 70%, transparent);
+}
+
+.sync-dot.is-pending {
+  background: var(--accent);
+}
+
+.sync-dot.is-failed {
+  background: var(--color-orange);
+}
+
+.sync-dot.is-conflict {
+  background: repeating-linear-gradient(45deg, var(--color-orange) 0 2px, transparent 2px 4px);
+}
+
+.sync-dot.is-excluded {
+  background: color-mix(in srgb, var(--text-faint) 35%, transparent);
+  box-shadow: inset 0 0 0 1px var(--text-faint);
+}
+
+/* c) Mapa del vault */
+.sync-map {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.sync-map-group-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: var(--fs-ui-s);
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: var(--r-xs);
+}
+
+.sync-map-group-head:hover {
+  background: var(--bg-hover);
+}
+
+.sync-map-group-name {
+  color: var(--text-normal);
+}
+
+.sync-map-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-top: var(--s-2);
+}
+
+.sync-tile {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  background: var(--text-faint);
+}
+
+.sync-map-grid.is-dense .sync-tile {
+  width: 6px;
+  height: 6px;
+}
+
+.sync-tile.is-synced {
+  background: color-mix(in srgb, var(--color-green) 70%, transparent);
+}
+
+.sync-tile.is-pending {
+  background: var(--accent);
+}
+
+/* El latido solo mientras el motor sincroniza. */
+.sync-map.is-syncing .sync-tile.is-pending {
+  animation: sync-breathe 1.2s var(--ease-out) infinite;
+}
+
+.sync-tile.is-failed {
+  background: var(--color-orange);
+}
+
+.sync-tile.is-conflict {
+  background: repeating-linear-gradient(45deg, var(--color-orange) 0 4px, transparent 4px 8px);
+}
+
+.sync-tile.is-excluded {
+  background: transparent;
+  border: 1px solid var(--text-faint);
+}
+
+.sync-tile.is-recent {
+  animation: sync-glow 2s var(--ease-out) 1;
+}
+
+.sync-tile.is-dimmed {
+  opacity: 0.2;
+}
+
+.sync-tile:focus-visible {
+  outline: var(--focus-w) solid var(--focus);
+  outline-offset: 1px;
+}
+
+/* d) Actividad de las últimas 24 h */
+.sync-activity-strip {
+  display: flex;
+  align-items: stretch;
+  gap: 1px;
+  height: 40px;
+}
+
+.sync-activity-col {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.sync-activity-half {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+}
+
+.sync-activity-half.is-down {
+  align-items: flex-start;
+}
+
+.sync-activity-bar {
+  width: 100%;
+  background: var(--accent);
+  border-radius: 1px;
+}
+
+.sync-activity-bar.is-down {
+  background: var(--color-cyan);
+}
+
+.sync-activity-baseline {
+  height: 1px;
+  background: var(--border);
+}
+
+/* Punto de fallo sobre la barra de su cubo. */
+.sync-activity-error {
+  position: absolute;
+  left: 50%;
+  top: 1px;
+  width: 3px;
+  height: 3px;
+  margin-left: -1.5px;
+  border-radius: var(--r-pill);
+  background: var(--color-orange);
+}
+
+.sync-activity-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--s-1);
+  color: var(--text-faint);
+  font-size: var(--fs-ui-xs);
+}
+
+/* e) Registro */
+.sync-log {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.sync-log-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.sync-log-filters {
+  display: flex;
+  gap: 2px;
+}
+
+.sync-log-filter {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: var(--fs-ui-s);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--r-xs);
+}
+
+.sync-log-filter:hover {
+  background: var(--bg-hover);
+  color: var(--text-normal);
+}
+
+.sync-log-filter.is-active {
+  background: var(--bg-active);
+  color: var(--text-normal);
+}
+
+.sync-log-search {
+  width: 200px;
+}
+
+.sync-log-path-filter {
+  border: 1px solid var(--border);
+  background: var(--control);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: var(--fs-ui-xs);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--r-xs);
+}
+
+.sync-log-head,
+.sync-log-row {
+  display: grid;
+  grid-template-columns: 72px 20px 120px minmax(0, 2fr) 72px minmax(0, 2fr);
+  align-items: center;
+  gap: var(--s-2);
+  padding: 0 var(--s-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-ui-s);
+}
+
+.sync-log-head {
+  color: var(--text-faint);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: var(--s-1);
+}
+
+.sync-log-scroll {
+  overflow-y: auto;
+}
+
+.sync-log-canvas {
+  position: relative;
+}
+
+.sync-log-window {
+  position: absolute;
+  inset: 0 0 auto 0;
+}
+
+.sync-log-row {
+  height: 26px;
+  white-space: nowrap;
+}
+
+.sync-log-row.is-cycle {
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+}
+
+.sync-log-row.is-failed {
+  color: var(--color-orange);
+}
+
+.sync-log-time,
+.sync-log-size {
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.sync-log-dir {
+  text-align: center;
+}
+
+.sync-log-path,
+.sync-log-detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sync-log-detail {
+  color: var(--text-muted);
+}
+
+.sync-log-empty {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: var(--fs-ui-s);
+}
+
+@keyframes sync-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+@keyframes sync-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes sync-glow {
+  0% {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 2px transparent;
+  }
+}
+
+@media (max-width: 600px) {
+  .sync-inner {
+    padding: var(--s-4);
+    gap: var(--s-4);
+  }
+
+  .sync-health {
+    flex-wrap: wrap;
+  }
+
+  .sync-health-actions {
+    width: 100%;
+  }
+
+  .sync-map,
+  .sync-log,
+  .sync-proportion-block,
+  .sync-activity {
+    width: 100%;
+  }
+
+  .sync-log-search {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sync-pulse.is-pulsing,
+  .sync-map.is-syncing .sync-tile.is-pending,
+  .sync-tile.is-recent {
+    animation: none;
+  }
+}
+
+/* Tooltip de las teselas: propio, sin el retardo del title nativo. */
+.sync-tile-tooltip {
+  position: fixed;
+  z-index: var(--z-menu);
+  max-width: 360px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-s);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-popover);
+  color: var(--text-normal);
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui-xs);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+}
+
+.sync-tile-tooltip.is-start {
+  transform: translate(-8px, -100%);
+}
+
+.sync-tile-tooltip.is-end {
+  transform: translate(calc(-100% + 8px), -100%);
+}
+
+.sync-tile-tooltip.is-below {
+  transform: translate(-50%, 0);
+}
+
+.sync-tile-tooltip.is-below.is-start {
+  transform: translate(-8px, 0);
+}
+
+.sync-tile-tooltip.is-below.is-end {
+  transform: translate(calc(-100% + 8px), 0);
+}
+
+/* Ficheros excluidos */
+.sync-excluded {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.sync-excluded-title {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-ui-s);
+  font-weight: 600;
+}
+
+.sync-excluded-count {
+  color: var(--text-faint);
+  font-weight: 400;
+}
+
+.sync-excluded-empty {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: var(--fs-ui-s);
+}
+
+.sync-excluded-list {
+  max-height: 240px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.sync-excluded-row {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--s-2);
+  padding: 4px var(--s-2);
+  font-size: var(--fs-ui-s);
+}
+
+.sync-excluded-row:hover {
+  background: var(--bg-hover);
+}
+
+.sync-excluded-path {
+  overflow: hidden;
+  font-family: var(--font-mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sync-excluded-reason {
+  overflow: hidden;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

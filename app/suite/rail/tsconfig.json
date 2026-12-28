@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "@suite/ui": ["../../suite-ui/src/index.ts"],
+      "react": ["./node_modules/@types/react", "../../suite-ui/node_modules/@types/react"],
+      "react/jsx-runtime": ["./node_modules/@types/react/jsx-runtime", "../../suite-ui/node_modules/@types/react/jsx-runtime"],
+      "react/jsx-dev-runtime": ["./node_modules/@types/react/jsx-dev-runtime", "../../suite-ui/node_modules/@types/react/jsx-dev-runtime"],
+      "react-dom": ["./node_modules/@types/react-dom", "../../suite-ui/node_modules/@types/react-dom"],
+      "react-dom/client": ["./node_modules/@types/react-dom/client", "../../suite-ui/node_modules/@types/react-dom/client"],
+      "@testing-library/react": ["./node_modules/@testing-library/react", "../../suite-ui/node_modules/@testing-library/react"],
+      "@testing-library/user-event": ["./node_modules/@testing-library/user-event", "../../suite-ui/node_modules/@testing-library/user-event"],
+      "@happy-dom/global-registrator": ["./node_modules/@happy-dom/global-registrator", "../../suite-ui/node_modules/@happy-dom/global-registrator"]
+    }
+  },
+  "include": ["src", "test"]
+}

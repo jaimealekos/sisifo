@@ -1,0 +1,68 @@
+/* Tokens de forma (§1.2) y de color de agenda (§1.3) del diseño.
+   Orden de hojas: fonts.css, tokens.css, tokens-agenda.css, estilos de la app,
+   <style id="memento-calendars"> y <style id="memento-theme"> (siempre el último). */
+
+:root {
+  --sidebar-w: 272px;            /* sustituye al de Codice */
+  --header-h: 48px;              /* barra de título y cabecera, una sola fila */
+  --winctl-h: 48px;              /* alto de los controles de ventana (ancho: --winctl-w, 46 px) */
+
+  /* Rejilla del mes */
+  --weekday-h: 28px;             /* fila «LUN … DOM» */
+  --weeknum-w: 28px;             /* columna de números de semana */
+  --day-num: 24px;               /* círculo del número de día */
+  --day-pad: 4px;                /* margen del número y de los eventos dentro de la celda */
+  --lane-top: 32px;              /* primera fila de eventos: 4 + 24 + 4 */
+  --month-row-min: 96px;         /* alto mínimo de una semana */
+
+  /* Eventos */
+  --ev-h: 22px;                  /* fila de evento y barra de día entero */
+  --ev-gap: 2px;                 /* paso vertical: 24 px, el mínimo de acierto de WCAG 2.5.8 */
+  --ev-dot: 6px;                 /* punto de color en filas con hora */
+  --ev-cap: 3px;                 /* franja izquierda de barras y bloques */
+  --r-event: 4px;                /* radio de filas y barras; los bloques de semana usan --r-s (6 px) */
+
+  /* Rejilla horaria */
+  --hour-h: 48px;                /* alto de una hora */
+  --gutter-w: 56px;              /* columna de horas */
+  --day-head-h: 56px;            /* cabecera de día en semana y día */
+  --allday-rows: 3;              /* barras de día entero visibles antes de «+N» */
+  --block-min-h: 22px;           /* alto mínimo de un bloque (eventos de menos de 30 min) */
+  --block-right-gap: 6px;        /* franja libre a la derecha de cada día para crear con clic */
+  --now-dot: 8px;
+
+  /* Mini-mes */
+  --mini-cell-h: 30px;
+  --mini-num: 24px;
+  --mini-dot: 3px;
+
+  /* Popovers y ventanas */
+  --popover-w: 320px;            /* ficha de evento */
+  --day-popover-w: 280px;        /* «+N más» */
+  --modal-w-settings: 760px;
+  --modal-h-settings: 560px;
+  --agenda-w: 760px;
+
+  /* Movimiento (además de los de Codice) */
+  --dur-view: 180ms;             /* cambio de periodo */
+  --dur-drop: 160ms;             /* asentar o devolver un evento arrastrado */
+  --drag-threshold: 4px;         /* desplazamiento antes de empezar a arrastrar */
+}
+
+.theme-dark,
+.theme-light {
+  --cal-line: var(--border);                                          /* líneas de la rejilla */
+  --cal-line-half: color-mix(in srgb, var(--border) 50%, transparent); /* medias horas */
+  --cal-weekend-bg: var(--bg-secondary);                              /* sábado y domingo */
+  --cal-today-bg: var(--accent);                                      /* círculo de hoy */
+  --cal-today-text: var(--text-on-accent);
+  --cal-today-label: var(--accent-text);                              /* «VIE» de hoy */
+  --cal-today-cell-bg: var(--accent-soft);                            /* tinte del cuadrado de hoy */
+  --cal-today-cell-border: color-mix(in srgb, var(--accent) 45%, var(--cal-line)); /* borde fino del cuadrado */
+  --cal-now: var(--color-red);                                        /* línea de la hora actual */
+  --cal-now-faint: color-mix(in srgb, var(--color-red) 35%, transparent);
+  --cal-drop-bg: var(--accent-soft);                                  /* destino al arrastrar */
+  --cal-create-bg: var(--accent-soft);                                /* evento que se está creando */
+  --cal-create-border: var(--accent-text);
+  --cal-band-bg: var(--bg-active);                                    /* semana visible en el mini-mes */
+}

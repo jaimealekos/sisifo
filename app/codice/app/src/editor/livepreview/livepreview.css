@@ -1,0 +1,304 @@
+/* Vista previa en vivo del editor. Solo variables del diseño. */
+
+/* Marcas markdown visibles. */
+.cm-content .cm-md-token {
+  color: var(--md-token-color);
+}
+
+/* Títulos: mismo formato que el lector, dentro y fuera de la
+   línea del cursor. La clase va en la línea, así que se sube la especificidad para
+   que ningún estilo base del editor la tape. */
+.cm-content .cm-line.cm-header-1,
+.cm-content .cm-line.cm-header-2,
+.cm-content .cm-line.cm-header-3,
+.cm-content .cm-line.cm-header-4,
+.cm-content .cm-line.cm-header-5,
+.cm-content .cm-line.cm-header-6 {
+  color: var(--text-normal);
+  font-weight: var(--fw-semibold);
+}
+.cm-content .cm-line.cm-header-1 { font-size: var(--fs-h1); font-weight: var(--fw-bold); line-height: var(--lh-h1); letter-spacing: var(--ls-h1); }
+.cm-content .cm-line.cm-header-2 { font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: var(--ls-h2); }
+.cm-content .cm-line.cm-header-3 { font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: var(--ls-h3); }
+.cm-content .cm-line.cm-header-4 { font-size: var(--fs-h4); line-height: var(--lh-h4); letter-spacing: var(--ls-h4); }
+.cm-content .cm-line.cm-header-5 { font-size: var(--fs-h5); line-height: var(--lh-h5); letter-spacing: var(--ls-h5); }
+.cm-content .cm-line.cm-header-6 { font-size: var(--fs-h6); line-height: var(--lh-h6); letter-spacing: var(--ls-h6); color: var(--h6-color); }
+
+/* Justificado (§1.4): líneas de párrafo; nunca encabezados, listas, citas, tablas ni código. */
+.cm-content .cm-line { text-align: justify; }
+.cm-content .cm-line.cm-header-1,
+.cm-content .cm-line.cm-header-2,
+.cm-content .cm-line.cm-header-3,
+.cm-content .cm-line.cm-header-4,
+.cm-content .cm-line.cm-header-5,
+.cm-content .cm-line.cm-header-6,
+.cm-content .cm-line.cm-codeblock,
+.cm-content .cm-line.cm-quote,
+.cm-content .cm-line.cm-callout,
+.cm-content .cm-line.cm-list-line,
+.cm-content .cm-line:has(.cm-list-bullet) { text-align: left; }
+
+.cm-strong { font-weight: var(--fw-bold); color: var(--bold-color); }
+.cm-em { font-style: italic; color: var(--italic-color); }
+.cm-strikethrough { text-decoration: line-through; }
+.cm-highlight { background: var(--highlight-bg); border-radius: var(--r-xs); padding: 0 0.1em; }
+.cm-inline-code {
+  font-family: var(--font-mono);
+  font-size: var(--fs-code);
+  background: var(--code-bg);
+  color: var(--code-text);
+  border-radius: var(--r-s);
+  padding: 0.12em 0.35em;
+}
+.cm-link { color: var(--link-color); text-decoration: underline 1px; text-underline-offset: 0.18em; cursor: pointer; }
+.cm-link[data-external='true'] { color: var(--link-external-color); }
+.cm-link.is-unresolved { color: var(--link-unresolved-color); text-decoration: underline dotted 1px; }
+.cm-tag {
+  display: inline-block;
+  color: var(--tag-color);
+  background: var(--tag-bg);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-tag);
+  line-height: var(--lh-code);
+  padding: 0 0.55em;
+  cursor: pointer;
+}
+.cm-comment { color: var(--comment-color); }
+
+/* Listas y citas. */
+/* Sangría francesa: --list-marker-w es el ancho fijo de viñeta o casilla con su espacio;
+   --list-indent-w, el de cada nivel de anidación. Con anchos fijos en em, el padding
+   colgante no depende de la fuente. La línea arranca en nivel*indent (padding + indent
+   negativo) y las siguientes en nivel*indent + marcador, bajo el texto. */
+.cm-content .cm-line.cm-list-line {
+  --list-marker-w: 1.5em;
+  --list-indent-w: 1.5em;
+  padding-left: calc(var(--list-level, 0) * var(--list-indent-w) + var(--list-marker-w));
+  text-indent: calc(-1 * var(--list-marker-w));
+}
+.cm-list-bullet { display: inline-block; width: var(--list-marker-w, 1.5em); text-indent: 0; color: var(--list-marker-color); }
+.cm-line.cm-quote { color: var(--blockquote-color); font-style: italic; border-left: var(--quote-w) solid var(--blockquote-border); padding-left: var(--quote-pad); }
+.cm-task-checked { color: var(--text-muted); text-decoration: line-through; text-decoration-color: var(--text-faint); }
+/* Casilla de tarea: misma apariencia que el lector. */
+.cm-task-checkbox {
+  appearance: none;
+  box-sizing: border-box;
+  width: 1em;
+  height: 1em;
+  margin: 0 calc(var(--list-marker-w, 1.5em) - 1em) 0 0;
+  vertical-align: -0.15em;
+  border: 1.5px solid var(--checkbox-border);
+  border-radius: var(--r-s);
+  background: var(--bg-primary);
+  cursor: pointer;
+}
+.cm-task-checkbox:hover { border-color: var(--text-muted); }
+.cm-task-checkbox:checked {
+  background: var(--checkbox-checked);
+  border-color: var(--checkbox-checked);
+}
+.cm-task-checkbox:checked::after {
+  content: "";
+  display: block;
+  width: 0.28em;
+  height: 0.55em;
+  margin: -0.05em auto 0;
+  border: solid var(--checkbox-mark);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Bloques de código. Mismo relleno lateral que el lector
+   (reader.css, `pre.code-block`: 16 px), también en las vallas ```. */
+.cm-line.cm-codeblock { background: var(--code-bg); font-family: var(--font-mono); font-size: var(--fs-code); padding-left: 16px; padding-right: 16px; }
+.cm-line.cm-codeblock:first-of-type { border-top-left-radius: var(--r-m); border-top-right-radius: var(--r-m); }
+.cm-line.cm-codeblock:last-of-type { border-bottom-left-radius: var(--r-m); border-bottom-right-radius: var(--r-m); }
+
+/* Regla horizontal. */
+.cm-hr { border: none; border-top: var(--hr-w) solid var(--hr-color); margin: var(--hr-margin) 0; }
+
+/* Imágenes. */
+.cm-embed-image { display: block; max-width: 100%; height: auto; border-radius: var(--r-s); }
+
+/* Tabla. */
+.cm-table-widget { margin: var(--li-spacing) 0; overflow-x: auto; }
+
+/* Callouts: misma caja redondeada con título e icono que el lector. */
+.cm-line.cm-callout {
+  background: var(--callout-quote-bg);
+  --callout-accent: var(--callout-quote);
+  padding-left: 24px;
+}
+.cm-line[data-callout='note'] { background: var(--callout-note-bg); --callout-accent: var(--callout-note); }
+.cm-line[data-callout='abstract'] { background: var(--callout-abstract-bg); --callout-accent: var(--callout-abstract); }
+.cm-line[data-callout='info'] { background: var(--callout-info-bg); --callout-accent: var(--callout-info); }
+.cm-line[data-callout='todo'] { background: var(--callout-todo-bg); --callout-accent: var(--callout-todo); }
+.cm-line[data-callout='tip'] { background: var(--callout-tip-bg); --callout-accent: var(--callout-tip); }
+.cm-line[data-callout='success'] { background: var(--callout-success-bg); --callout-accent: var(--callout-success); }
+.cm-line[data-callout='question'] { background: var(--callout-question-bg); --callout-accent: var(--callout-question); }
+.cm-line[data-callout='warning'] { background: var(--callout-warning-bg); --callout-accent: var(--callout-warning); }
+.cm-line[data-callout='failure'] { background: var(--callout-failure-bg); --callout-accent: var(--callout-failure); }
+.cm-line[data-callout='danger'] { background: var(--callout-danger-bg); --callout-accent: var(--callout-danger); }
+.cm-line[data-callout='bug'] { background: var(--callout-bug-bg); --callout-accent: var(--callout-bug); }
+.cm-line[data-callout='example'] { background: var(--callout-example-bg); --callout-accent: var(--callout-example); }
+.cm-line[data-callout='quote'] { background: var(--callout-quote-bg); --callout-accent: var(--callout-quote); }
+.cm-line.cm-callout-start { border-top-left-radius: var(--r-m); border-top-right-radius: var(--r-m); }
+.cm-line.cm-callout-end { border-bottom-left-radius: var(--r-m); border-bottom-right-radius: var(--r-m); }
+.cm-callout-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--callout-accent);
+  font-weight: var(--fw-semibold);
+  line-height: 1.3;
+}
+.cm-callout-icon { width: 1.1em; height: 1.1em; }
+
+/* Propiedades. */
+.cm-properties-card {
+  background: var(--props-bg);
+  border-radius: var(--r-m);
+  padding: var(--s-3) var(--s-3) var(--s-2);
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui);
+}
+.cm-properties-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s-2); }
+.cm-properties-heading { font-size: var(--fs-ui-s); font-weight: var(--fw-semibold); color: var(--text-muted); }
+.cm-properties-edit-text,
+.cm-properties-view-card {
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui-s);
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+/* Una fila por propiedad: icono de tipo + clave en columna fija + valor editable
+. */
+.cm-properties-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  align-items: center;
+  min-height: var(--row-h);
+  border-radius: var(--r-s);
+}
+.cm-properties-row:hover { background: var(--bg-hover); }
+.cm-properties-key-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-width: 0;
+  padding-left: 4px;
+}
+.cm-properties-type {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: var(--r-s);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.cm-properties-type:hover { background: var(--bg-active); color: var(--text-normal); }
+.cm-properties-key {
+  min-width: 0;
+  color: var(--text-muted);
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: inherit;
+}
+.cm-properties-key:focus { outline: none; border-bottom: 1px solid var(--focus); }
+.cm-properties-value-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-width: 0;
+}
+.cm-properties-object {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-code);
+  color: var(--text-normal);
+  overflow-wrap: anywhere;
+}
+.cm-properties-value {
+  flex: 1;
+  min-width: 0;
+  height: calc(var(--btn-h-s) - 2px);
+  padding: 0 var(--s-2);
+  border: none;
+  background: transparent;
+  color: var(--text-normal);
+  font-family: inherit;
+  font-size: inherit;
+}
+.cm-properties-value:focus { outline: none; border-bottom: 1px solid var(--focus); }
+.cm-properties-actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+.cm-properties-row:hover .cm-properties-actions,
+.cm-properties-row:focus-within .cm-properties-actions { opacity: 1; pointer-events: auto; }
+/* Pantalla estrecha (móvil): clave más corta y las acciones ocultas no reservan sitio,
+   para que el valor no se recorte. */
+@media (max-width: 600px) {
+  .cm-properties-row { grid-template-columns: 112px 1fr; }
+  .cm-properties-actions { display: none; }
+  .cm-properties-row:focus-within .cm-properties-actions { display: flex; }
+}
+.cm-properties-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: var(--r-s);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.cm-properties-remove:hover { background: var(--bg-active); color: var(--error); }
+.cm-properties-type-menu {
+  position: absolute;
+  top: 100%;
+  left: 4px;
+  z-index: var(--z-menu);
+  min-width: 140px;
+  padding: var(--s-1);
+  border: 1px solid var(--border);
+  border-radius: var(--r-m);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-popover);
+}
+.cm-properties-type-option {
+  display: block;
+  width: 100%;
+  height: var(--menu-item-h);
+  padding: 0 var(--s-2);
+  border: none;
+  border-radius: var(--r-s);
+  background: transparent;
+  color: var(--text-normal);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.cm-properties-type-option:hover { background: var(--bg-hover); }
+.cm-properties-type-option[aria-checked='true'] { background: var(--bg-hover); color: var(--accent-text); }
+.cm-properties-add { font-size: var(--fs-ui-s); color: var(--text-muted); background: none; border: none; cursor: pointer; }

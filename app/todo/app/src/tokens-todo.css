@@ -1,0 +1,42 @@
+/* Tokens propios de To-do. Todo color sale de @suite/ui. */
+
+:root {
+  --header-h: 48px;          /* cabecera = barra de título (titlebarHeight 48 en Sísifo) */
+  --board-pad-top: 12px;     /* relleno superior del tablero */
+  --board-pad-x: 16px;       /* relleno lateral del tablero; alinea la 1.ª columna con el <h1> */
+  --board-pad-bottom: 16px;  /* relleno inferior del tablero, encima de su barra horizontal */
+  --board-scrollbar: 12px;   /* alto de la barra de desplazamiento horizontal del tablero */
+  --col-w: 320px;            /* ancho fijo de columna: caben 2 en la vista mínima de 712px */
+  --col-gap: 12px;           /* separación entre columnas */
+  --col-pad-x: 4px;          /* relleno lateral interior de la columna (radio 10 − 4 = radio 6 de las filas) */
+  --col-head-h: 44px;        /* cabecera de columna */
+  --new-list-w: 200px;       /* botón «Nueva lista» al final del tablero */
+  --notice-max-w: 760px;     /* ancho máximo del aviso de error */
+  --task-row-h: 44px;        /* alto mínimo de fila */
+  --task-check: 18px;        /* casilla dibujada */
+  --task-check-hit: 44px;    /* área de acierto de la casilla */
+  --section-head-h: 40px;    /* cabecera «Hechas · N» */
+  --dur-check: 160ms;        /* relleno de la casilla */
+  --dur-done-hold: 800ms;    /* la hecha espera en su sitio antes de bajar */
+  --dur-undo: 6000ms;        /* vida del aviso «Borrada · Deshacer» */
+  --drag-threshold: 4px;     /* filas y columnas */
+  --autoscroll-edge: 48px;   /* franja junto al borde que desplaza durante un arrastre */
+  --autoscroll-max: 900;     /* px/s en el mismo borde (o fuera de él) */
+}
+
+.theme-dark,
+.theme-light {
+  --task-urgent: var(--color-red);
+  --task-done-text: var(--text-muted);
+  --task-check-done: var(--checkbox-checked);
+  --task-check-mark: var(--checkbox-mark);
+  --task-selected-bg: var(--accent-soft);
+  --task-drop-line: var(--accent);
+  --board-bg: var(--bg-secondary);
+  --col-bg: var(--bg-primary);
+  --col-border: var(--border);
+  --col-drop-line: var(--accent);
+  --col-drop-target: var(--accent);  /* anillo de la columna destino al arrastrar una fila a otra lista (§4.12) */
+  --board-thumb: var(--border-strong);
+  --board-thumb-hover: var(--text-muted);
+}

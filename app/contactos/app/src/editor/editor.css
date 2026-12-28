@@ -1,0 +1,189 @@
+/* Editor de contacto en la columna de la ficha. */
+
+.contact-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--contacts-card-max-w);
+  padding: var(--s-5);
+}
+
+.editor-header h2 {
+  margin: 0;
+  font-size: var(--fs-ui-xl);
+  font-weight: var(--fw-bold);
+}
+
+.editor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--s-3);
+}
+
+.editor-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  color: var(--text-normal);
+  font-size: var(--fs-ui-s);
+  font-weight: var(--fw-medium);
+}
+
+.editor-input,
+.editor-select,
+.editor-textarea {
+  box-sizing: border-box;
+  min-height: 32px;
+  padding: 0 var(--s-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-s);
+  background: var(--bg-input);
+  color: var(--text-normal);
+  font: inherit;
+  font-size: var(--fs-ui);
+}
+
+.editor-textarea {
+  padding: var(--s-2);
+  line-height: 1.4;
+  resize: vertical;
+}
+
+.editor-input:focus,
+.editor-select:focus,
+.editor-textarea:focus {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 1px var(--focus);
+  outline: none;
+}
+
+.editor-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.editor-section-title {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-ui-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+}
+
+.editor-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.editor-list-row {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.editor-list-row .editor-input {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.editor-custom-label {
+  flex: 1 1 120px;
+}
+
+.editor-list-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.editor-hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-ui-xs);
+}
+
+.editor-address {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-m);
+  background: var(--bg-secondary);
+}
+
+.editor-address-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+}
+
+.editor-address-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--s-2);
+}
+
+.editor-birthday {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.editor-birthday .editor-field {
+  width: 84px;
+}
+
+.editor-birthday .editor-hint {
+  padding-bottom: 8px;
+}
+
+.editor-preserved {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-m);
+  background: var(--bg-secondary);
+}
+
+.editor-preserved-row {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.editor-preserved-label {
+  min-width: 110px;
+  color: var(--text-muted);
+  font-size: var(--fs-ui-xs);
+  font-weight: var(--fw-medium);
+}
+
+.editor-preserved-value {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.editor-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--s-2);
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--border);
+}
+
+.contact-editor .notice {
+  box-shadow: none;
+}

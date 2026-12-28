@@ -1,0 +1,22 @@
+{
+  "name": "@gmail/desktop",
+  "productName": "Gmail",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Gmail dentro de Sísifo (Electron): proceso principal, preload y sesión de la invitada.",
+  "scripts": {
+    "test": "node --import ../tools/register.mjs --test \"test/*.test.ts\"",
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit -p .",
+    "build:renderer": "vite build",
+    "build:main": "vite build --config vite.main.config.ts --mode preload"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.4",
+    "@vitejs/plugin-react": "6.1.2",
+    "electron": "44.5.1",
+    "electron-builder": "26.15.3",
+    "typescript": "6.0.3",
+    "vite": "8.3.2"
+  }
+}

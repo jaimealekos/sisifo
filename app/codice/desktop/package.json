@@ -1,0 +1,29 @@
+{
+  "name": "@codice/desktop",
+  "productName": "Codice",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Codice para Windows (Electron).",
+  "main": "out/main/main.cjs",
+  "scripts": {
+    "test": "node --import ../tools/register.mjs --test \"test/*.test.ts\"",
+    "typecheck": "node ../core/node_modules/typescript/bin/tsc --noEmit -p .",
+    "build:renderer": "vite build",
+    "build:main": "vite build --config vite.main.config.ts",
+    "build": "npm run build:renderer && npm run build:main",
+    "package": "npm run build && electron-builder --win --x64 --dir"
+  },
+  "dependencies": {
+    "yauzl": "3.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.4",
+    "@types/yauzl": "3.4.0",
+    "@vitejs/plugin-react": "6.1.2",
+    "electron": "44.5.1",
+    "electron-builder": "26.15.3",
+    "typescript": "6.0.3",
+    "vite": "8.3.2"
+  }
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<G:multistatus xmlns:G="DAV:" xmlns:K="urn:ietf:params:xml:ns:caldav">
+  <G:response>
+    <G:href>/caldav/0000000000000000000000000000000a/events/g.ics</G:href>
+    <G:propstat>
+      <G:prop>
+        <G:getetag>"google-etag"</G:getetag>
+        <K:calendar-data>BEGIN:VEVENT&#13;
+END:VEVENT</K:calendar-data>
+      </G:prop>
+      <G:status>HTTP/1.1 200 OK</G:status>
+    </G:propstat>
+  </G:response>
+</G:multistatus>
